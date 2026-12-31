@@ -1,0 +1,216 @@
+{
+  "model": "gemini-3.5-flash",
+  "prompt": "current",
+  "run_at": "2026-12-03T13:25:49-06:00",
+  "repeats": 3,
+  "summary": "15/15 runs passed",
+  "results": [
+    {
+      "id": "nc01",
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "found": [
+            [
+              "p1",
+              "p3"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "found": [
+            [
+              "p1",
+              "p3"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "found": [
+            [
+              "p1",
+              "p3"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        }
+      ]
+    },
+    {
+      "id": "nc02",
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "found": [
+            [
+              "p2",
+              "p3"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "found": [
+            [
+              "p2",
+              "p3"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "found": [
+            [
+              "p2",
+              "p3"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        }
+      ]
+    },
+    {
+      "id": "nc03",
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "found": [
+            [
+              "p1",
+              "p3"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "found": [
+            [
+              "p1",
+              "p3"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "found": [
+            [
+              "p1",
+              "p3"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        }
+      ]
+    },
+    {
+      "id": "nc04",
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "found": [],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "found": [],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "found": [],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        }
+      ]
+    },
+    {
+      "id": "nc05",
+      "passed": 3,
+      "runs": [
+        {
+          "passed": true,
+          "found": [
+            [
+              "p1",
+              "p3"
+            ],
+            [
+              "p1",
+              "p4"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "found": [
+            [
+              "p1",
+              "p3"
+            ],
+            [
+              "p1",
+              "p4"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "found": [
+            [
+              "p1",
+              "p3"
+            ],
+            [
+              "p1",
+              "p4"
+            ]
+          ],
+          "missed": [],
+          "forbidden_found": [],
+          "removed_by_validator": 0
+        }
+      ]
+    }
+  ]
+}

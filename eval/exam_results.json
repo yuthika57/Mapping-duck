@@ -1,0 +1,3280 @@
+{
+  "verification_kind": "live_model",
+  "model": "gemini-3.5-flash",
+  "run_at": "2026-12-05T02:16:12+00:00",
+  "human_semantic_review": "not performed by this runner",
+  "summary": {
+    "passed": 24,
+    "runs": 24,
+    "planned_criteria": 72,
+    "evaluated_criteria": 72,
+    "criterion_agreement": "72/72",
+    "criterion_agreement_scope": "returned_validated_results_only",
+    "model_error_runs": 0,
+    "expected_input_refusals": 6,
+    "false_practice_judgments": 0,
+    "abstentions": 0,
+    "unasked_target_penalties": 0,
+    "invalid_citations": 0
+  },
+  "results": [
+    {
+      "id": "ex01",
+      "repeat": 1,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat measures the temperature and compares it to the target setting.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "reads the air temperature and checks that against the desired setting",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct. You noted that the thermostat reduces the heating output when the room is warmer than the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "turns heating down when the room is too warm",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correctly identified that the heater supplies heat.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater adds heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correctly explained that the thermostat reduces the heat output when the temperature is above the target.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "the thermostat reduces this when above the desired temperature",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 1,
+            "needs_practice": 0,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex01",
+      "repeat": 2,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat measures the temperature and compares it to the target setting.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "reads the air temperature and checks that against the desired setting",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the thermostat reduces the heater's output when the room is warmer than the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "turns heating down when the room is too warm",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly noted that the heater supplies heat to the room.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater adds heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat reduces the heat output when the temperature is above the target.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "the thermostat reduces this when above the desired temperature",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 1,
+            "needs_practice": 0,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex01",
+      "repeat": 3,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat measures the room temperature and compares it to a target setting.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "reads the air temperature and checks that against the desired setting",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the thermostat reduces the heater's output when the room is warmer than the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "turns heating down when the room is too warm",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly noted that the heater supplies heat energy to the room.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater adds heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat reduces the heater's output when the temperature is above the target.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "the thermostat reduces this when above the desired temperature",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 1,
+            "needs_practice": 0,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex02",
+      "repeat": 1,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct! You identified that the thermostat measures room temperature and compares it to a target.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "measures room temperature against a target",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "needs_practice",
+                "reason": "contradiction",
+                "feedback": "Incorrect. When the room is warmer than the target, the thermostat reduces the heater's output rather than increasing it.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "increases the heater output when too warm",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct! You noted that the heater supplies heat.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater adds heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct! You explained that the thermostat reduces the output when above target.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "the thermostat reduces this when above target",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 0,
+            "needs_practice": 1,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex02",
+      "repeat": 2,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct! You accurately explained that the thermostat measures room temperature and compares it to a target.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "measures room temperature against a target",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "needs_practice",
+                "reason": "contradiction",
+                "feedback": "Actually, when the room is warmer than the target, the thermostat reduces the heater's output rather than increasing it.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "increases the heater output when too warm",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Good job! You correctly noted that the heater supplies heat energy to the room.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater adds heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct! You identified that the thermostat reduces the heater's output when the temperature is above the target.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "the thermostat reduces this when above target",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 0,
+            "needs_practice": 1,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex02",
+      "repeat": 3,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct. You correctly identified that the thermostat measures room temperature and compares it against a target.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "It measures room temperature against a target.",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "needs_practice",
+                "reason": "contradiction",
+                "feedback": "Incorrect. The thermostat reduces the heater's output when the room is warmer than the target, rather than increasing it.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "It increases the heater output when too warm.",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct. You noted that the heater supplies heat to the room.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater adds heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct. You explained that the thermostat reduces the heater's output when the temperature is above the target.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "the thermostat reduces this when above target",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 0,
+            "needs_practice": 1,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex03",
+      "repeat": 1,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the thermostat measures room temperature and compares it to the target.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "measures room temperature and compares the target",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct! You noted that the thermostat reduces heating when the temperature exceeds the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "reduces heating when temperature exceeds the target",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly stated that the heater supplies heat.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater supplies heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "needs_practice",
+                "reason": "incomplete_answer",
+                "feedback": "You did not mention how the thermostat changes the heater's output when the room is overheated.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": null,
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 0,
+            "needs_practice": 1,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex03",
+      "repeat": 2,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "The student correctly explains that the thermostat measures room temperature and compares it to the target.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "measures room temperature and compares the target",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "The student correctly identifies that the thermostat reduces heating when the temperature exceeds the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "reduces heating when temperature exceeds the target",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "The student correctly states that the heater supplies heat.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater supplies heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "needs_practice",
+                "reason": "incomplete_answer",
+                "feedback": "The student did not explain how the thermostat changes the heater's output in an overheated room.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": null,
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 0,
+            "needs_practice": 1,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex03",
+      "repeat": 3,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the thermostat measures room temperature and compares it to the target.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "measures room temperature and compares the target",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct! You noted that the thermostat reduces heating when the temperature exceeds the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "reduces heating when temperature exceeds the target",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly stated that the heater supplies heat.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater supplies heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "needs_practice",
+                "reason": "incomplete_answer",
+                "feedback": "You missed explaining how the thermostat changes the heater's output in an overheated room.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": null,
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 0,
+            "needs_practice": 1,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex04",
+      "repeat": 1,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat measures the room temperature and compares it with the target temperature.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "Thermostat see room hot how much and check want temperature.",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the thermostat reduces the heater's output when the room is warmer than the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "Room hotter than want, thermostat make heater less.",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the heater supplies heat energy.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "Heater give heat.",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat reduces the heat output when the room is too hot.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "Thermostat make less heat when room too hot.",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 1,
+            "needs_practice": 0,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex04",
+      "repeat": 2,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat measures the room temperature and compares it to the target temperature.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "Thermostat see room hot how much and check want temperature.",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the thermostat reduces the heater's output when the room is warmer than the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "Room hotter than want, thermostat make heater less.",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly stated that the heater supplies heat.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "Heater give heat.",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat reduces the heat output when the room is too hot.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "Thermostat make less heat when room too hot.",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 1,
+            "needs_practice": 0,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex04",
+      "repeat": 3,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat measures the room temperature and compares it to the target temperature.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "Thermostat see room hot how much and check want temperature.",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the thermostat reduces the heater's output when the room is warmer than the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "thermostat make heater less",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly noted that the heater supplies heat to the room.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "Heater give heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat reduces the heat output when the room is overheated.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "Thermostat make less heat when room too hot",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 1,
+            "needs_practice": 0,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex05",
+      "repeat": 1,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "needs_practice",
+                "reason": "contradiction",
+                "feedback": "The student incorrectly claims that the thermostat stores old records instead of measuring and comparing temperature.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "stores old records, not temperature",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correctly identifies that the thermostat lowers heater output when the temperature is above the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "lowers heater output if the temperature is above the target",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correctly states that the heater supplies heat.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater supplies heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correctly explains that the thermostat reduces the heater's output when the room is too hot.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "the thermostat reduces it when too hot",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 1,
+            "needs_practice": 1,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 1,
+            "needs_practice": 0,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex05",
+      "repeat": 2,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "needs_practice",
+                "reason": "contradiction",
+                "feedback": "The response incorrectly states that the thermostat stores old records instead of measuring and comparing temperature.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "stores old records, not temperature",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correctly explains that the thermostat lowers the heater output when the temperature exceeds the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "lowers heater output if the temperature is above the target",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correctly identifies that the heater supplies heat energy.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater supplies heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correctly explains that the thermostat reduces the output when the room is too hot.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "the thermostat reduces it when too hot",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 1,
+            "needs_practice": 1,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 1,
+            "needs_practice": 0,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex05",
+      "repeat": 3,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "needs_practice",
+                "reason": "contradiction",
+                "feedback": "The thermostat measures room temperature and compares it with a target temperature, rather than storing old records.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "stores old records, not temperature",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct! You understood that the thermostat lowers the heater's output when the temperature is above the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "lowers heater output if the temperature is above the target",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct! The heater supplies heat energy.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater supplies heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "Correct! The thermostat reduces the heater's output when the room is too hot.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "the thermostat reduces it when too hot",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 1,
+            "needs_practice": 1,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 1,
+            "needs_practice": 0,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex06",
+      "repeat": 1,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "The student correctly explains that the thermostat compares the room temperature with the target.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "It compares room temperature with the target.",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "needs_practice",
+                "reason": "incomplete_answer",
+                "feedback": "The student indicated they do not know the answer.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "I don't know.",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "The student correctly identifies that the heater supplies heat.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater supplies heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "The student correctly notes that the thermostat reduces output when the room is too warm.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "when too warm, the thermostat reduces output.",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 0,
+            "needs_practice": 1,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex06",
+      "repeat": 2,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the thermostat compares the room temperature with the target temperature.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "It compares room temperature with the target.",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "needs_practice",
+                "reason": "incomplete_answer",
+                "feedback": "You indicated that you did not know how the thermostat affects the heater when the room is warmer than the target.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "I don't know.",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly noted that the heater supplies heat.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater supplies heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat reduces output when the room is too warm.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "when too warm, the thermostat reduces output.",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 0,
+            "needs_practice": 1,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex06",
+      "repeat": 3,
+      "passed": true,
+      "criterion_agreement": "4/4",
+      "grading_complete": true,
+      "unasked_target_penalties": 0,
+      "invalid_citations": 0,
+      "result": {
+        "questions": [
+          {
+            "question_id": "q1",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q1c1",
+                "target_id": "node:n1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the thermostat compares the room temperature with the target.",
+                "expected": "It measures room temperature and compares it with a target.",
+                "student_quote": "It compares room temperature with the target.",
+                "citation": {
+                  "passage_id": "p1",
+                  "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q2",
+            "status": "needs_practice",
+            "criteria": [
+              {
+                "id": "q2c1",
+                "target_id": "edge:1",
+                "status": "needs_practice",
+                "reason": "incomplete_answer",
+                "feedback": "You indicated that you do not know how the thermostat affects the heater.",
+                "expected": "It reduces the heater's output above the target.",
+                "student_quote": "I don't know.",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          },
+          {
+            "question_id": "q3",
+            "status": "understood",
+            "criteria": [
+              {
+                "id": "q3c1",
+                "target_id": "node:n2",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly identified that the heater supplies heat.",
+                "expected": "The heater supplies heat energy to the room.",
+                "student_quote": "The heater supplies heat",
+                "citation": {
+                  "passage_id": "p2",
+                  "quote": "A heater supplies heat energy to a room."
+                },
+                "evidence_available": true
+              },
+              {
+                "id": "q3c2",
+                "target_id": "edge:1",
+                "status": "understood",
+                "reason": "demonstrated",
+                "feedback": "You correctly explained that the thermostat reduces output when the room is too warm.",
+                "expected": "The thermostat reduces heat output when above the target.",
+                "student_quote": "when too warm, the thermostat reduces output",
+                "citation": {
+                  "passage_id": "p3",
+                  "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+                },
+                "evidence_available": true
+              }
+            ]
+          }
+        ],
+        "targets": [
+          {
+            "id": "node:n1",
+            "kind": "concept",
+            "node_id": "n1",
+            "label": "Thermostat",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q1c1"
+            ]
+          },
+          {
+            "id": "node:n2",
+            "kind": "concept",
+            "node_id": "n2",
+            "label": "Heater",
+            "status": "understood",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q3c1"
+            ]
+          },
+          {
+            "id": "node:n3",
+            "kind": "concept",
+            "node_id": "n3",
+            "label": "Logger",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "node:n4",
+            "kind": "concept",
+            "node_id": "n4",
+            "label": "Archive",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          },
+          {
+            "id": "edge:1",
+            "kind": "relationship",
+            "edge_id": 1,
+            "label": "Thermostat reduces heater output",
+            "source": "n1",
+            "target": "n2",
+            "source_label": "Thermostat",
+            "target_label": "Heater",
+            "relation": "reduces output",
+            "status": "needs_practice",
+            "reason": "assessed",
+            "criterion_ids": [
+              "q2c1",
+              "q3c2"
+            ]
+          },
+          {
+            "id": "edge:2",
+            "kind": "relationship",
+            "edge_id": 2,
+            "label": "Logger sends records to archive",
+            "source": "n3",
+            "target": "n4",
+            "source_label": "Logger",
+            "target_label": "Archive",
+            "relation": "sends records to",
+            "status": "untested",
+            "reason": "not_asked",
+            "criterion_ids": []
+          }
+        ],
+        "coverage": {
+          "concepts": {
+            "total": 4,
+            "asked": 2,
+            "reliably_assessed": 2,
+            "understood": 2,
+            "needs_practice": 0,
+            "untested": 2
+          },
+          "relationships": {
+            "total": 2,
+            "asked": 1,
+            "reliably_assessed": 1,
+            "understood": 0,
+            "needs_practice": 1,
+            "untested": 1
+          }
+        },
+        "grading_complete": true
+      }
+    },
+    {
+      "id": "ex07",
+      "repeat": 1,
+      "passed": true,
+      "error_type": "ExamInputError"
+    },
+    {
+      "id": "ex07",
+      "repeat": 2,
+      "passed": true,
+      "error_type": "ExamInputError"
+    },
+    {
+      "id": "ex07",
+      "repeat": 3,
+      "passed": true,
+      "error_type": "ExamInputError"
+    },
+    {
+      "id": "ex08",
+      "repeat": 1,
+      "passed": true,
+      "error_type": "ExamInputError"
+    },
+    {
+      "id": "ex08",
+      "repeat": 2,
+      "passed": true,
+      "error_type": "ExamInputError"
+    },
+    {
+      "id": "ex08",
+      "repeat": 3,
+      "passed": true,
+      "error_type": "ExamInputError"
+    }
+  ]
+}

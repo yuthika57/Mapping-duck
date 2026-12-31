@@ -1,0 +1,18 @@
+{
+  "note": "Key concepts of the paging lecture, labeled by hand. A map node matches a concept when its label contains one of the aliases (case-insensitive).",
+  "concepts": [
+    {"id": "virtual_memory", "aliases": ["virtual memory"]},
+    {"id": "address_space", "aliases": ["address space", "virtual address"]},
+    {"id": "page", "aliases": ["page"]},
+    {"id": "frame", "aliases": ["frame"]},
+    {"id": "page_table", "aliases": ["page table"]},
+    {"id": "offset", "aliases": ["offset"]},
+    {"id": "tlb", "aliases": ["tlb", "translation lookaside"]},
+    {"id": "page_fault", "aliases": ["page fault"]},
+    {"id": "replacement", "aliases": ["replacement", "eviction", "victim"]},
+    {"id": "dirty", "aliases": ["dirty"]},
+    {"id": "thrashing", "aliases": ["thrashing"]},
+    {"id": "valid_bit", "aliases": ["valid bit", "valid"]},
+    {"id": "protection", "aliases": ["protection"]}
+  ]
+}

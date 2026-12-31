@@ -1,0 +1,20 @@
+{
+  "note": "Key concepts of the caching lecture, labeled by hand, for map-building cases (concept coverage). A map node matches a concept when its label contains one of the aliases (case-insensitive).",
+  "concepts": [
+    {"id": "cache", "aliases": ["cache"]},
+    {"id": "locality", "aliases": ["locality"]},
+    {"id": "temporal", "aliases": ["temporal"]},
+    {"id": "spatial", "aliases": ["spatial"]},
+    {"id": "hit_miss", "aliases": ["hit", "miss"]},
+    {"id": "hit_rate", "aliases": ["hit rate", "hit ratio"]},
+    {"id": "eviction", "aliases": ["eviction", "replacement"]},
+    {"id": "lru", "aliases": ["lru", "least recently used"]},
+    {"id": "fifo", "aliases": ["fifo", "first in"]},
+    {"id": "write_policy", "aliases": ["write policy", "write policies"]},
+    {"id": "write_through", "aliases": ["write-through", "write through"]},
+    {"id": "write_back", "aliases": ["write-back", "write back"]},
+    {"id": "dirty_bit", "aliases": ["dirty"]},
+    {"id": "invalidation", "aliases": ["ttl", "time to live", "invalidat", "stale"]},
+    {"id": "main_memory", "aliases": ["main memory"]}
+  ]
+}

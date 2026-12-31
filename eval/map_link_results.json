@@ -1,0 +1,479 @@
+{
+  "model": "gemini-3.5-flash",
+  "prompt": "current",
+  "run_at": "2026-12-03T17:38:50-06:00",
+  "repeats": 5,
+  "summary": "20/20 runs passed",
+  "results": [
+    {
+      "id": "ml01",
+      "passed": 5,
+      "runs": [
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Calvin cycle"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Photosynthesis",
+            "Calvin cycle -> Photosynthesis",
+            "Light-dependent reactions -> Calvin cycle"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Calvin cycle"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Photosynthesis",
+            "Calvin cycle -> Photosynthesis",
+            "Calvin cycle -> Light-dependent reactions"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Calvin cycle"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Photosynthesis",
+            "Calvin cycle -> Photosynthesis",
+            "Calvin cycle -> Light-dependent reactions"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Calvin cycle"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Photosynthesis",
+            "Calvin cycle -> Photosynthesis",
+            "Calvin cycle -> Light-dependent reactions"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Calvin cycle"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Photosynthesis",
+            "Calvin cycle -> Photosynthesis",
+            "Light-dependent reactions -> Calvin cycle"
+          ],
+          "removed_by_validator": 0
+        }
+      ]
+    },
+    {
+      "id": "ml02",
+      "passed": 5,
+      "runs": [
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Cellular respiration",
+            "Glycolysis",
+            "Krebs cycle",
+            "Electron transport chain",
+            "Pyruvate",
+            "NADH and FADH2"
+          ],
+          "edges": [
+            "Glycolysis -> Cellular respiration",
+            "Krebs cycle -> Cellular respiration",
+            "Electron transport chain -> Cellular respiration",
+            "Glycolysis -> Pyruvate",
+            "Krebs cycle -> Pyruvate",
+            "Krebs cycle -> NADH and FADH2",
+            "Electron transport chain -> NADH and FADH2"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Cellular respiration",
+            "Glycolysis",
+            "Krebs cycle",
+            "Electron transport chain",
+            "Glucose",
+            "Pyruvate",
+            "NADH and FADH2"
+          ],
+          "edges": [
+            "Glycolysis -> Cellular respiration",
+            "Krebs cycle -> Cellular respiration",
+            "Electron transport chain -> Cellular respiration",
+            "Glycolysis -> Glucose",
+            "Glycolysis -> Pyruvate",
+            "Krebs cycle -> Pyruvate",
+            "Krebs cycle -> NADH and FADH2",
+            "Electron transport chain -> NADH and FADH2"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Cellular respiration",
+            "Glycolysis",
+            "Krebs cycle",
+            "Electron transport chain",
+            "Pyruvate",
+            "NADH and FADH2"
+          ],
+          "edges": [
+            "Glycolysis -> Cellular respiration",
+            "Krebs cycle -> Cellular respiration",
+            "Electron transport chain -> Cellular respiration",
+            "Glycolysis -> Pyruvate",
+            "Krebs cycle -> Pyruvate",
+            "Krebs cycle -> NADH and FADH2",
+            "Electron transport chain -> NADH and FADH2"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Cellular respiration",
+            "Glycolysis",
+            "Krebs cycle",
+            "Electron transport chain",
+            "Glucose",
+            "Pyruvate",
+            "ATP",
+            "NADH and FADH2"
+          ],
+          "edges": [
+            "Glycolysis -> Cellular respiration",
+            "Krebs cycle -> Cellular respiration",
+            "Electron transport chain -> Cellular respiration",
+            "Glycolysis -> Glucose",
+            "Glycolysis -> Pyruvate",
+            "Krebs cycle -> Pyruvate",
+            "Krebs cycle -> NADH and FADH2",
+            "Electron transport chain -> NADH and FADH2",
+            "Electron transport chain -> ATP",
+            "Cellular respiration -> ATP",
+            "Cellular respiration -> Glucose"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Cellular respiration",
+            "Glycolysis",
+            "Krebs cycle",
+            "Electron transport chain",
+            "Glucose",
+            "Pyruvate",
+            "ATP",
+            "NADH",
+            "FADH2"
+          ],
+          "edges": [
+            "Glycolysis -> Cellular respiration",
+            "Krebs cycle -> Cellular respiration",
+            "Electron transport chain -> Cellular respiration",
+            "Glycolysis -> Glucose",
+            "Glycolysis -> Pyruvate",
+            "Krebs cycle -> Pyruvate",
+            "Krebs cycle -> NADH",
+            "Krebs cycle -> FADH2",
+            "Electron transport chain -> NADH",
+            "Electron transport chain -> FADH2",
+            "Electron transport chain -> ATP"
+          ],
+          "removed_by_validator": 0
+        }
+      ]
+    },
+    {
+      "id": "ml03",
+      "passed": 5,
+      "runs": [
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 2,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Thylakoid membranes",
+            "Plate tectonics",
+            "Plates",
+            "Convergent boundaries"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Photosynthesis",
+            "Light-dependent reactions -> Thylakoid membranes",
+            "Plates -> Plate tectonics",
+            "Plates -> Convergent boundaries"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 2,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Plate tectonics",
+            "Convergent boundaries"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Photosynthesis",
+            "Convergent boundaries -> Plate tectonics"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 4,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Thylakoid membranes",
+            "Plate tectonics",
+            "Earth's crust",
+            "Plates",
+            "Mantle",
+            "Convergent boundaries"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Thylakoid membranes",
+            "Earth's crust -> Plates",
+            "Plates -> Mantle",
+            "Plates -> Convergent boundaries"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 2,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Plate tectonics",
+            "Plates",
+            "Convergent boundaries"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Photosynthesis",
+            "Plates -> Plate tectonics",
+            "Plates -> Convergent boundaries"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 2,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Thylakoid membranes",
+            "Plate tectonics",
+            "Earth's crust",
+            "Plates",
+            "Mantle",
+            "Convergent boundaries"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Thylakoid membranes",
+            "Light-dependent reactions -> Photosynthesis",
+            "Earth's crust -> Plates",
+            "Plates -> Mantle",
+            "Plates -> Convergent boundaries",
+            "Plates -> Plate tectonics",
+            "Earth's crust -> Plate tectonics"
+          ],
+          "removed_by_validator": 0
+        }
+      ]
+    },
+    {
+      "id": "ml04",
+      "passed": 5,
+      "runs": [
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Photosynthesis",
+            "Chloroplasts",
+            "Light-dependent reactions",
+            "Thylakoid membranes",
+            "Calvin cycle",
+            "Stroma",
+            "RuBisCO"
+          ],
+          "edges": [
+            "Photosynthesis -> Chloroplasts",
+            "Light-dependent reactions -> Photosynthesis",
+            "Light-dependent reactions -> Thylakoid membranes",
+            "Calvin cycle -> Photosynthesis",
+            "Calvin cycle -> Stroma",
+            "RuBisCO -> Calvin cycle"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Photosynthesis",
+            "Light-dependent reactions",
+            "Calvin cycle",
+            "Chloroplasts",
+            "Thylakoid membranes",
+            "Stroma",
+            "RuBisCO"
+          ],
+          "edges": [
+            "Light-dependent reactions -> Photosynthesis",
+            "Calvin cycle -> Photosynthesis",
+            "Photosynthesis -> Chloroplasts",
+            "Light-dependent reactions -> Thylakoid membranes",
+            "Calvin cycle -> Stroma",
+            "RuBisCO -> Calvin cycle"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Photosynthesis",
+            "Chloroplasts",
+            "Light-dependent reactions",
+            "Thylakoid membranes",
+            "Calvin cycle",
+            "Stroma",
+            "RuBisCO"
+          ],
+          "edges": [
+            "Photosynthesis -> Chloroplasts",
+            "Light-dependent reactions -> Photosynthesis",
+            "Light-dependent reactions -> Thylakoid membranes",
+            "Calvin cycle -> Photosynthesis",
+            "Calvin cycle -> Stroma",
+            "RuBisCO -> Calvin cycle"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Photosynthesis",
+            "Chloroplasts",
+            "Light-dependent reactions",
+            "Thylakoid membranes",
+            "Calvin cycle",
+            "Stroma",
+            "RuBisCO"
+          ],
+          "edges": [
+            "Photosynthesis -> Chloroplasts",
+            "Light-dependent reactions -> Photosynthesis",
+            "Light-dependent reactions -> Thylakoid membranes",
+            "Calvin cycle -> Photosynthesis",
+            "Calvin cycle -> Stroma",
+            "RuBisCO -> Calvin cycle"
+          ],
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "missing_links": [],
+          "invented_links": [],
+          "components": 1,
+          "nodes": [
+            "Photosynthesis",
+            "Chloroplasts",
+            "Light-dependent reactions",
+            "Thylakoid membranes",
+            "Calvin cycle",
+            "Stroma",
+            "RuBisCO"
+          ],
+          "edges": [
+            "Photosynthesis -> Chloroplasts",
+            "Light-dependent reactions -> Photosynthesis",
+            "Light-dependent reactions -> Thylakoid membranes",
+            "Calvin cycle -> Photosynthesis",
+            "Calvin cycle -> Stroma",
+            "RuBisCO -> Calvin cycle"
+          ],
+          "removed_by_validator": 0
+        }
+      ]
+    }
+  ]
+}

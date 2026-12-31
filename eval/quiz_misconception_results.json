@@ -1,0 +1,237 @@
+{
+  "model": "gemini-3.5-flash",
+  "prompt": "with the student's misconception",
+  "run_at": "2026-12-03T20:59:34-06:00",
+  "repeats": 5,
+  "summary": "15/15 runs passed",
+  "results": [
+    {
+      "id": "mq01",
+      "passed": 5,
+      "runs": [
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "What components make up an agent?",
+          "choices": [
+            "Just the language model by itself, without a harness.",
+            "A language model plus a harness.",
+            "A harness by itself, without a language model."
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "What components make up an agent?",
+          "choices": [
+            "Just the language model by itself, without a harness.",
+            "A language model combined with a harness.",
+            "Only the tools and the context tracker, excluding the model."
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "What components make up an agent?",
+          "choices": [
+            "Just the language model by itself, without a harness.",
+            "A language model plus a harness.",
+            "Only a harness that runs tools independently."
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "What components make up an agent?",
+          "choices": [
+            "Only the language model itself, operating independently.",
+            "A language model combined with a harness.",
+            "Only the harness, which executes actions without a model."
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "What components make up an agent?",
+          "choices": [
+            "Just the language model by itself, with the harness being an external system.",
+            "A language model plus a harness.",
+            "Only the harness, which operates independently of any language model."
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        }
+      ]
+    },
+    {
+      "id": "mq02",
+      "passed": 5,
+      "runs": [
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "Where does the Calvin cycle take place?",
+          "choices": [
+            "In the thylakoid membranes",
+            "In the stroma",
+            "In the cytoplasm"
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "Where does the Calvin cycle take place within the chloroplast?",
+          "choices": [
+            "In the thylakoid membranes",
+            "In the stroma",
+            "In the cytoplasm"
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "Where does the Calvin cycle take place within the chloroplast?",
+          "choices": [
+            "In the thylakoid membranes",
+            "In the stroma",
+            "In the mitochondria"
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "Where does the Calvin cycle take place, and what does it use to fix carbon dioxide into sugar?",
+          "choices": [
+            "It takes place in the thylakoid membranes and uses ATP and NADPH.",
+            "It takes place in the stroma and uses ATP and NADPH.",
+            "It takes place in the stroma and uses light energy directly."
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "Where does the Calvin cycle take place within the chloroplast?",
+          "choices": [
+            "In the thylakoid membranes",
+            "In the stroma",
+            "In the cytoplasm"
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        }
+      ]
+    },
+    {
+      "id": "mq03",
+      "passed": 5,
+      "runs": [
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "How does a write-through cache handle memory updates when a store operation occurs?",
+          "choices": [
+            "It only writes to the cache and updates memory later.",
+            "It writes every store to memory immediately.",
+            "It delays writing to memory until the cache line is evicted."
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "How does a write-through cache handle write operations?",
+          "choices": [
+            "It only writes to the cache and updates memory later.",
+            "It writes every store to memory immediately.",
+            "It delays writes to memory until the cache line is evicted."
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "How does a write-through cache handle write operations to memory?",
+          "choices": [
+            "It writes every store to memory immediately.",
+            "It only writes to the cache and updates memory later.",
+            "It delays writes to memory until the cache line is evicted."
+          ],
+          "answer_index": 0,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "How does a write-through cache handle store operations?",
+          "choices": [
+            "It writes every store to memory immediately.",
+            "It only writes to the cache and updates memory later.",
+            "It delays writes to memory until the cache line is evicted."
+          ],
+          "answer_index": 0,
+          "removed_by_validator": 0
+        },
+        {
+          "passed": true,
+          "on_focus": true,
+          "on_topic": true,
+          "wrong_choice_restates_claim": true,
+          "question_1": "How does a write-through cache handle write operations?",
+          "choices": [
+            "It only writes to the cache and updates memory later.",
+            "It writes every store to memory immediately.",
+            "It delays writes to memory until the cache line is evicted."
+          ],
+          "answer_index": 1,
+          "removed_by_validator": 0
+        }
+      ]
+    }
+  ]
+}

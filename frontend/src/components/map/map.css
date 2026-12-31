@@ -1,0 +1,711 @@
+.map-viewer {
+  min-width: 0;
+}
+.map-spring-measure {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  contain: layout style;
+}
+.map-layout-status {
+  min-height: 12rem;
+}
+.map-topic-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.map-topic-toolbar {
+  justify-content: space-between;
+}
+.map-topic-toolbar p {
+  flex: 1 1 18rem;
+}
+.map-composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+.map-main,
+.map-sources {
+  min-width: 0;
+}
+.map-viewer button:focus-visible,
+.map-viewer input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.map-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.map-sources p,
+.map-sources h2 {
+  margin: 0;
+}
+.map-citations {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.map-citation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.map-citation blockquote {
+  margin: 0;
+  padding: 0 0 0 0.75rem;
+  border-left: 2px solid var(--color-accent);
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+.map-location {
+  font-size: 0.86rem;
+  color: var(--color-muted);
+}
+.map-passage {
+  background: var(--color-surface-raised);
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+}
+.map-passage-text {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  max-height: 28rem;
+  overflow: auto;
+  margin-top: 0.65rem !important;
+}
+.map-outline {
+  overflow-wrap: anywhere;
+}
+/* Outline: nested bullets mark concepts (filled at the top level, rings
+ * below), and each relationship label sits above the concept it leads to. */
+.map-outline ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+.map-outline ul ul {
+  margin-left: 18px;
+}
+.map-outline-concept {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 3px 8px;
+  border: 0 solid var(--map-edge);
+  border-radius: 3px;
+}
+.map-outline-concept::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 2px;
+  border-radius: 50%;
+  background: var(--map-ink);
+}
+.map-outline ul ul .map-outline-concept::before {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--map-ink);
+  background: transparent;
+}
+.map-outline-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--map-ink);
+  font: 600 0.95rem/1 var(--font-sans);
+}
+button.map-outline-toggle {
+  cursor: pointer;
+}
+button.map-outline-toggle:hover {
+  background: var(--color-accent-soft);
+}
+.map-outline-concept > .map-outline-name {
+  flex: 1 1 10rem;
+  justify-content: flex-start;
+  min-height: 0;
+  padding: 4px 1px;
+  border: 0;
+  background: transparent;
+  color: var(--map-ink);
+  font: 600 1rem/1.4 var(--font-sans);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.map-outline-concept > .map-outline-name[aria-pressed="true"] {
+  background: transparent;
+  color: var(--map-ink);
+}
+.map-outline-concept:has(> .map-outline-name[aria-pressed="true"]) {
+  background: var(--color-accent-soft);
+}
+.map-outline-concept .map-topic {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  color: var(--map-muted);
+}
+.map-outline-concept--uncertain {
+  background: var(--color-uncertain-bg);
+}
+/* A Compare result or "Check this" shows as a left edge, not a box. */
+.map-outline .map-outline-concept--flag {
+  border-width: 0 0 0 3px;
+}
+.map-outline .map-outline-concept--uncertain:not(.map-outline-concept--flag) {
+  border-left-width: 3px;
+  border-style: dashed;
+}
+.map-outline-relation {
+  display: block;
+  max-width: 100%;
+  margin: 3px 0 0 19px;
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--map-muted);
+  font: 0.81rem/1.4 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.map-outline-relation:hover {
+  background: var(--color-accent-soft);
+}
+/* Touch screens: keep the compact look but give the outline's collapse
+   toggles and relationship rows a 44px tap target. */
+@media (pointer: coarse) {
+  .map-outline-toggle {
+    min-width: 44px;
+    height: 44px;
+  }
+  .map-outline-relation {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+.map-cross-links {
+  background: var(--color-surface-raised);
+  border-radius: 2px;
+}
+.map-cross-links li {
+  padding: 0.3rem;
+}
+@media (max-width: 850px) {
+  .map-composition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .map-outline ul ul {
+    margin-left: 9px;
+  }
+}
+.map-canvas .react-flow__attribution {
+  background: transparent;
+}
+.map-canvas .react-flow__attribution a {
+  color: var(--color-muted);
+}
+
+/* --- Map frame (docs: mapping-duck-map-redesign) --------------------------
+ * A wooden frame holds the view switch, the map paper and a footer with help,
+ * the selection count and zoom. The frame has its own palette; the page keeps
+ * the notebook theme's. Card rules use single classes so the Compare overlay
+ * below (same specificity, later) still wins. */
+.map-frame,
+.map-spring-measure {
+  /* The offscreen Spring probes need the same borders and content widths. */
+  --map-paper: var(--color-surface-raised);
+  --map-card: var(--color-surface);
+  --map-ink: var(--color-text);
+  --map-muted: var(--color-muted);
+  --map-edge: var(--color-control-border);
+  --map-wire: var(--color-connection);
+  --map-wire-active: var(--color-accent);
+  --map-dots: var(--color-border);
+  --map-check-bg: var(--color-surface-raised);
+  --map-check-edge: var(--color-control-border);
+  --map-check-on: var(--color-accent);
+  --map-check-mark: var(--color-on-accent);
+  --map-tray: var(--color-sunken);
+  --map-shadow: #42271730;
+}
+.map-frame {
+  --frame: #614336;
+  --frame-edge: #50352a;
+  --frame-control: #50362b;
+  --frame-ink: #fff0db;
+  --frame-active: #f7e6cc;
+  --frame-active-ink: #3b271d;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--frame-edge);
+  border-radius: 9px;
+  background: var(--frame);
+  box-shadow: 0 3px 0 var(--frame-edge), 0 8px 15px var(--map-shadow);
+  overflow: hidden;
+}
+[data-theme="dark"] .map-frame {
+  --frame: #72513f;
+  --frame-edge: #bf9574;
+  --frame-control: #593b2e;
+  --frame-ink: #fae4cb;
+  --frame-active: #dfbb96;
+  --frame-active-ink: #3b271d;
+  --map-shadow: #170a0655;
+}
+
+/* Toolbar on the frame: view switch left; count and Expand all right. */
+.map-view-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 1px 3px 10px;
+  color: var(--frame-ink);
+  font-family: var(--font-sans);
+}
+.map-mode,
+.map-tools {
+  display: flex;
+  align-items: center;
+}
+.map-mode {
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--frame-edge);
+  border-radius: 5px;
+  background: var(--frame-control);
+}
+.map-tools {
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.map-mode button,
+.map-quiet,
+.map-zoom button,
+.map-branch {
+  min-height: 35px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: 650 0.85rem/1.2 var(--font-sans);
+  cursor: pointer;
+}
+.map-mode button[aria-pressed="true"] {
+  background: var(--frame-active);
+  border-color: var(--frame-active);
+  color: var(--frame-active-ink);
+  box-shadow: 0 1px 4px var(--map-shadow);
+}
+.map-mode button:not([aria-pressed="true"]):hover,
+.map-quiet:hover:not(:disabled) {
+  background: var(--frame);
+}
+.map-quiet {
+  border-color: var(--frame-edge);
+  background: var(--frame-control);
+}
+.map-quiet:disabled,
+.map-zoom button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.map-count {
+  font: 0.86rem/1.4 var(--font-sans);
+}
+.map-view-toolbar button:focus-visible {
+  outline-color: var(--frame-active);
+}
+
+/* The map paper: the canvas or outline, then the footer under it. */
+.map-main {
+  border: 1px solid var(--map-edge);
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  background: var(--map-paper);
+  color: var(--map-ink);
+}
+.map-canvas {
+  height: clamp(26rem, 60vh, 42rem);
+  min-width: 0;
+  overflow: hidden;
+  /* A fixed dot grid, as in the mockup: it does not scale with zoom. */
+  background-color: var(--map-paper);
+  background-image: radial-gradient(var(--map-dots) 1px, transparent 1px);
+  background-size: 18px 18px;
+  touch-action: none;
+}
+/* Edges still attach to the handles; only the dots are hidden. */
+.map-canvas .react-flow__handle {
+  width: 1px;
+  min-width: 0;
+  height: 1px;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+.map-canvas .react-flow__node {
+  cursor: grab;
+}
+.map-layout-status {
+  padding: 1rem 1.25rem;
+}
+.map-outline {
+  min-height: 19rem;
+  padding: 17px 20px;
+}
+.map-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--map-edge);
+  border-radius: 0 0 5px 5px;
+  background: var(--map-paper);
+  color: var(--map-muted);
+  font: 0.86rem/1.4 var(--font-sans);
+}
+.map-help summary {
+  cursor: pointer;
+}
+.map-help p {
+  max-width: 52ch;
+  margin: 7px 0 0;
+}
+.map-help summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.map-zoom {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  border: 1px solid var(--map-edge);
+  border-radius: 5px;
+  background: var(--map-card);
+  color: var(--map-ink);
+}
+.map-zoom button {
+  min-width: 33px;
+  min-height: 31px;
+  padding-block: 3px;
+}
+.map-zoom button:hover:not(:disabled) {
+  background: var(--map-tray);
+}
+.map-zoom output {
+  min-width: 46px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.map-zoom .map-zoom-fit {
+  border-left: 1px solid var(--map-edge);
+  border-radius: 0;
+}
+
+/* Concept cards. */
+.map-concept {
+  pointer-events: all;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 220px;
+  min-height: 78px;
+  padding: 9px 12px;
+  border: 1px solid var(--map-edge);
+  border-radius: 7px;
+  background: var(--map-card);
+  box-shadow: 1px 2px 0 #8d6a4c25;
+  color: var(--map-ink);
+}
+.map-concept-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.map-concept-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: 700 1.26rem/1.1 var(--font-serif);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.map-branch {
+  flex: none;
+  min-width: 31px;
+  min-height: 29px;
+  padding: 0 6px;
+  border-color: var(--map-edge);
+  font-size: 1rem;
+  line-height: 1;
+}
+.map-branch:hover {
+  background: var(--map-tray);
+  color: var(--map-ink);
+}
+.map-concept-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+.map-check {
+  font: 700 0.78rem/1.3 var(--font-sans);
+  color: var(--color-warn-text);
+}
+.map-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  min-height: 24px;
+  color: var(--map-muted);
+  font: 550 0.8rem/1.3 var(--font-sans);
+  cursor: pointer;
+}
+.map-topic input {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  /* The app's form style gives every input 44px and padding: undo it here. */
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--map-check-edge);
+  border-radius: 3px;
+  background: var(--map-check-bg);
+  cursor: pointer;
+}
+.map-topic input:checked {
+  border-color: var(--map-check-on);
+  background: var(--map-check-on);
+}
+.map-topic input:checked::before {
+  content: "";
+  width: 7px;
+  height: 4px;
+  border: solid var(--map-check-mark);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.map-topic input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .map-topic input {
+    appearance: auto;
+  }
+  .map-topic input:checked::before {
+    content: none;
+  }
+}
+.map-concept--uncertain {
+  border-style: dashed;
+  border-color: var(--color-uncertain-edge);
+  background: var(--color-uncertain-bg);
+  box-shadow: none;
+}
+/* Faded, as the spec asks for low-confidence concepts. Compare colors win. */
+.map-concept--uncertain:not(.map-concept--flag) .map-concept-label,
+.map-concept--uncertain:not(.map-concept--flag) .map-check {
+  color: var(--map-muted);
+}
+.map-concept--inspected {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Draw relation labels above concept cards. A label only overlaps a card when
+ * no spot along its edge is clear, and then it should stay readable rather
+ * than be hidden under the card. */
+.map-canvas .react-flow__edgelabel-renderer {
+  z-index: 1001;
+}
+
+/* Relationship labels: quiet chips on the paper, darker when their concept is
+ * hovered or focused, or the relationship is inspected. */
+.map-relation-label {
+  position: absolute;
+  pointer-events: all;
+  max-width: 180px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: var(--map-paper);
+  color: var(--map-muted);
+  font: 600 0.8rem/1.25 var(--font-sans);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.map-relation-label:hover {
+  border-color: var(--map-edge);
+}
+.map-relation-label--active {
+  color: var(--map-wire-active);
+}
+
+/* --- Compare overlay (flags from one explanation) ------------------------ */
+.map-concept--flag,
+.map-outline-concept--flag {
+  border-width: 3px;
+}
+.map-concept--correct,
+.map-outline-concept--correct {
+  border-color: var(--color-good-edge);
+  background: var(--color-good-bg);
+}
+.map-concept--incorrect,
+.map-outline-concept--incorrect {
+  border-color: var(--color-wrong-edge);
+  background: var(--color-wrong-bg);
+}
+.map-concept--missing,
+.map-outline-concept--missing {
+  border-color: var(--color-missing-edge);
+  border-style: dashed;
+  background: var(--color-missing-bg);
+}
+.map-concept--not_covered,
+.map-outline-concept--not_covered {
+  border-color: var(--color-missing-edge);
+  border-style: dotted;
+}
+.map-concept--disputed,
+.map-outline-concept--disputed {
+  border-color: var(--color-control-border);
+  border-style: solid;
+  background: var(--color-surface-raised);
+}
+.map-flag {
+  display: inline-block;
+  margin: 0.25rem 0.25rem 0 0;
+  padding: 0.1rem 0.45rem;
+  border-radius: 2px;
+  font: 700 0.75rem/1.3 var(--font-sans);
+}
+.map-flag--correct {
+  background: var(--color-good-bg);
+  color: var(--color-good-text);
+}
+.map-flag--incorrect {
+  background: var(--color-wrong-bg);
+  color: var(--color-wrong-text);
+}
+.map-flag--missing {
+  background: var(--color-missing-bg);
+  color: var(--color-missing-text);
+}
+.map-flag--not_covered,
+.map-flag--unjudged,
+.map-flag--disputed {
+  background: var(--color-surface-raised);
+  color: var(--color-missing-text);
+  border: 1px solid var(--color-control-border);
+}
+.map-flag--disputed {
+  color: var(--color-text);
+}
+
+/* Sources sidebar on the Map step, matching Compare's "Source & feedback". */
+.map-composition {
+  grid-template-columns: minmax(0, 1fr) minmax(16.5rem, 25%);
+  gap: 1.1rem;
+}
+.map-composition--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.map-sources {
+  padding: 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-note);
+  box-shadow: none;
+}
+.map-sources h2 {
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+}
+.map-sources .eyebrow {
+  color: var(--color-muted);
+  font: 650 0.78rem/1.35 var(--font-sans);
+}
+.map-sources .map-citation {
+  padding: 13px;
+  border: 1px solid var(--color-sticky-edge);
+  border-radius: 3px;
+  background: var(--color-sticky);
+}
+.map-sources .map-citation blockquote {
+  margin: 0;
+  padding-left: 9px;
+  border-left: 2px solid var(--color-accent);
+  line-height: 1.42;
+}
+.map-citations {
+  gap: 0.75rem;
+}
+
+/* "N of 30 concepts selected" bar under the map. */
+.map-topic-toolbar {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-note);
+  font-size: 0.92rem;
+}
+.map-topic-toolbar p {
+  margin: 0;
+}
+@media (max-width: 850px) {
+  .map-composition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

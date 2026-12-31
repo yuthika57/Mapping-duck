@@ -1,0 +1,40 @@
+{
+  "verification_kind": "live_model_schema_isolation",
+  "source_commit": "f6c1ffb",
+  "model": "gemini-3.5-flash",
+  "google_genai_version": "3.7.0",
+  "run_at": "2026-12-05T02:11:40+00:00",
+  "fixture": "exam_cases.json ex01",
+  "method": "Same prompt, contents, model and temperature; change one response-schema constraint per request.",
+  "variants": {
+    "baseline": {
+      "passed": false,
+      "error_type": "ClientError",
+      "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}}",
+      "seconds": 1.14
+    },
+    "no_feedback_default": {
+      "passed": false,
+      "error_type": "ClientError",
+      "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}}",
+      "seconds": 0.69
+    },
+    "max_items_9": {
+      "passed": true,
+      "judgments": 4,
+      "seconds": 6.08
+    },
+    "no_max_items": {
+      "passed": true,
+      "judgments": 4,
+      "seconds": 5.86
+    },
+    "no_extra_forbid": {
+      "passed": false,
+      "error_type": "ClientError",
+      "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}}",
+      "seconds": 0.79
+    }
+  },
+  "scope": "Local authenticated Vertex calls; production VM logs were not accessible."
+}

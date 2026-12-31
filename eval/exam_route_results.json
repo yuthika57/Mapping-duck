@@ -1,0 +1,45 @@
+{
+  "verification_kind": "live_grading_local_api_with_synthetic_setup",
+  "source_commit": "f6c1ffb",
+  "model": "gemini-3.5-flash",
+  "production_logs_obtained": false,
+  "setup": "FastAPI TestClient / temporary SQLite; fixture map/exam and mock embeddings; grading uses real Vertex AI.",
+  "before": {
+    "run_at": "2026-12-05T02:16:41+00:00",
+    "judgments_max_items": 30,
+    "http_status": 502,
+    "actual_grade_calls": [
+      "ExamGrade"
+    ],
+    "accepted_answers_preserved": true,
+    "receipt_state": "failed",
+    "attempt_state": "failed",
+    "grading_complete": false,
+    "provider_http_status": 400,
+    "server_log_excerpt": [
+      "2026-12-04 20:16:42,162 INFO exam.route.repro: START actual grading; maxItems=30",
+      "2026-12-04 20:16:43,701 ERROR app.ai.client: model call failed, not retryable (schema=ExamGrade): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}}",
+      "2026-12-04 20:16:43,714 INFO httpx2: HTTP Request: POST http://testserver/api/exams/1/attempts \"HTTP/1.1 502 Bad Gateway\"",
+      "2026-12-04 20:16:43,730 INFO exam.route.repro: RESULT grading_http=502 receipt=failed attempt=failed saved_answers=True grading_complete=False"
+    ]
+  },
+  "after": {
+    "run_at": "2026-12-05T02:16:57+00:00",
+    "judgments_max_items": 9,
+    "http_status": 201,
+    "actual_grade_calls": [
+      "ExamGrade"
+    ],
+    "accepted_answers_preserved": true,
+    "receipt_state": "completed",
+    "attempt_state": "completed",
+    "grading_complete": true,
+    "provider_http_status": 200,
+    "server_log_excerpt": [
+      "2026-12-04 20:16:57,525 INFO exam.route.repro: START actual grading; maxItems=9",
+      "2026-12-04 20:17:03,831 INFO app.ai.client: model call ok: schema=ExamGrade model=gemini-3.5-flash latency_ms=6292 tokens_in=1410 tokens_out=321",
+      "2026-12-04 20:17:03,839 INFO httpx2: HTTP Request: POST http://testserver/api/exams/1/attempts \"HTTP/1.1 201 Created\"",
+      "2026-12-04 20:17:03,850 INFO exam.route.repro: RESULT grading_http=201 receipt=completed attempt=completed saved_answers=True grading_complete=True"
+    ]
+  }
+}

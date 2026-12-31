@@ -1,0 +1,29 @@
+{
+  "note": "Hand-made reference map for the caching lecture. Compare cases use this fixed map, so the compare step is tested on its own, not together with map building. Every quote is checked against passages.json by backend/tests/test_eval_set.py.",
+  "nodes": [
+    {"id": "n1", "label": "Cache", "summary": "A small, fast memory that keeps copies of recently used data so repeated reads avoid main memory.", "citations": [{"passage_id": "p1", "quote": "keeps copies of recently used data in a small, fast memory"}], "confidence": 0.95},
+    {"id": "n2", "label": "Locality", "summary": "Programs reuse data they touched recently and data stored near it, which is why caches work.", "citations": [{"passage_id": "p2", "quote": "Caches work because of locality"}], "confidence": 0.95},
+    {"id": "n3", "label": "Temporal locality", "summary": "Data used now is likely to be used again soon.", "citations": [{"passage_id": "p3", "quote": "data used now is likely to be used again soon"}], "confidence": 0.95},
+    {"id": "n4", "label": "Spatial locality", "summary": "Data near what was just used is likely to be needed next.", "citations": [{"passage_id": "p3", "quote": "data near what was just used is likely to be needed next"}], "confidence": 0.95},
+    {"id": "n5", "label": "Cache hit and miss", "summary": "A hit finds the data in the cache; a miss must fetch it from slower main memory.", "citations": [{"passage_id": "p4", "quote": "A cache hit means the requested data is already in the cache"}], "confidence": 0.95},
+    {"id": "n6", "label": "Hit rate", "summary": "The fraction of accesses that are hits; a higher hit rate gives a lower average access time.", "citations": [{"passage_id": "p5", "quote": "A higher hit rate means a lower average access time"}], "confidence": 0.95},
+    {"id": "n7", "label": "Eviction policy", "summary": "When the cache is full, it picks which entry to remove.", "citations": [{"passage_id": "p6", "quote": "an eviction policy picks which entry to remove"}], "confidence": 0.95},
+    {"id": "n8", "label": "LRU", "summary": "Evicts the entry that has gone unused for the longest time.", "citations": [{"passage_id": "p7", "quote": "evicts the entry that has gone unused for the longest time"}], "confidence": 0.95},
+    {"id": "n9", "label": "FIFO", "summary": "Evicts the entry that was added first, however often it is used.", "citations": [{"passage_id": "p7", "quote": "FIFO evicts the entry that was added first"}], "confidence": 0.9},
+    {"id": "n10", "label": "Write policy", "summary": "Decides when changed data is copied back to main memory.", "citations": [{"passage_id": "p8", "quote": "decides when changed data is copied back to main memory"}], "confidence": 0.95},
+    {"id": "n11", "label": "Write-through", "summary": "Updates the cache and main memory at the same time.", "citations": [{"passage_id": "p9", "quote": "Write-through updates the cache and main memory at the same time"}], "confidence": 0.95},
+    {"id": "n12", "label": "Write-back", "summary": "Updates only the cache and writes to main memory later, when the entry is evicted.", "citations": [{"passage_id": "p10", "quote": "writes the entry to main memory later, when the entry is evicted"}], "confidence": 0.95},
+    {"id": "n13", "label": "Invalidation (TTL)", "summary": "Stale copies expire after a time to live or are invalidated when the original changes.", "citations": [{"passage_id": "p11", "quote": "Entries expire after a time to live (TTL)"}], "confidence": 0.9}
+  ],
+  "edges": [
+    {"source": "n3", "target": "n2", "relation": "is a kind of", "citations": [{"passage_id": "p3", "quote": "Temporal locality: data used now"}], "confidence": 0.9},
+    {"source": "n4", "target": "n2", "relation": "is a kind of", "citations": [{"passage_id": "p3", "quote": "Spatial locality: data near what was just used"}], "confidence": 0.9},
+    {"source": "n2", "target": "n1", "relation": "explains why", "citations": [{"passage_id": "p2", "quote": "Caches work because of locality"}], "confidence": 0.9},
+    {"source": "n6", "target": "n5", "relation": "is measured from", "citations": [{"passage_id": "p5", "quote": "the fraction of accesses that are hits"}], "confidence": 0.9},
+    {"source": "n8", "target": "n7", "relation": "is a", "citations": [{"passage_id": "p7", "quote": "LRU (least recently used) evicts the entry"}], "confidence": 0.9},
+    {"source": "n9", "target": "n7", "relation": "is a", "citations": [{"passage_id": "p7", "quote": "FIFO evicts the entry that was added first"}], "confidence": 0.9},
+    {"source": "n11", "target": "n10", "relation": "is a", "citations": [{"passage_id": "p9", "quote": "Write-through updates the cache and main memory"}], "confidence": 0.9},
+    {"source": "n12", "target": "n10", "relation": "is a", "citations": [{"passage_id": "p10", "quote": "Write-back updates only the cache"}], "confidence": 0.9},
+    {"source": "n12", "target": "n11", "relation": "differs from", "citations": [{"passage_id": "p10", "quote": "Write-back updates only the cache"}], "confidence": 0.9}
+  ]
+}

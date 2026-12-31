@@ -1,0 +1,17 @@
+{
+  "source": "Synthetic 'Intro to Systems' week 5 lecture on caching, written by the team for this evaluation set (no real course material, no personal data). Matches the clickable mock-up.",
+  "passages": {
+    "p1": {"location": "week5-slides.pdf, slide 2", "text": "A cache keeps copies of recently used data in a small, fast memory so that repeated reads avoid the slow path to main memory."},
+    "p2": {"location": "week5-slides.pdf, slide 3", "text": "Caches work because of locality. Programs tend to reuse data they touched recently, and data stored near it."},
+    "p3": {"location": "week5-slides.pdf, slide 4", "text": "Temporal locality: data used now is likely to be used again soon. Spatial locality: data near what was just used is likely to be needed next."},
+    "p4": {"location": "week5-slides.pdf, slide 5", "text": "A cache hit means the requested data is already in the cache. A cache miss means the data must be fetched from main memory, which is much slower."},
+    "p5": {"location": "week5-slides.pdf, slide 6", "text": "The hit rate is the fraction of accesses that are hits. A higher hit rate means a lower average access time."},
+    "p6": {"location": "week5-slides.pdf, slide 8", "text": "When the cache is full, an eviction policy picks which entry to remove to make room for the new one."},
+    "p7": {"location": "week5-slides.pdf, slide 9", "text": "LRU (least recently used) evicts the entry that has gone unused for the longest time. FIFO evicts the entry that was added first, no matter how often it is used."},
+    "p8": {"location": "week5-slides.pdf, slide 12", "text": "A write policy decides when changed data is copied back to main memory."},
+    "p9": {"location": "week5-slides.pdf, slide 13", "text": "Write-through updates the cache and main memory at the same time. It is simple, but every write goes to the slow memory."},
+    "p10": {"location": "week5-slides.pdf, slide 14", "text": "Write-back updates only the cache and writes the entry to main memory later, when the entry is evicted. A dirty bit marks entries that changed."},
+    "p11": {"location": "week5-slides.pdf, slide 16", "text": "Cached copies can go stale. Entries expire after a time to live (TTL), or are invalidated when the original data is updated."},
+    "p12": {"location": "my-notes.txt, line 1", "text": "notes wk5: cache = small fast memory near the cpu. LRU kicks out whatever hasnt been used in the longest time. write back = only the cache, memory gets it later on evict."}
+  }
+}

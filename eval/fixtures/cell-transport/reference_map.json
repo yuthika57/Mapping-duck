@@ -1,0 +1,21 @@
+{
+  "note": "Hand-made reference map for the cell transport lecture. Every quote is checked against passages.json by backend/tests/test_eval_set.py.",
+  "nodes": [
+    {"id": "n1", "label": "Cell membrane", "summary": "A phospholipid bilayer that controls what enters and leaves the cell.", "citations": [{"passage_id": "p1", "quote": "phospholipid bilayer that controls what enters and leaves the cell"}], "confidence": 0.95},
+    {"id": "n2", "label": "Simple diffusion", "summary": "Small nonpolar molecules cross the membrane from high to low concentration.", "citations": [{"passage_id": "p2", "quote": "cross the membrane by simple diffusion, moving from high to low concentration"}], "confidence": 0.95},
+    {"id": "n3", "label": "Passive transport", "summary": "Needs no energy from the cell: molecules move down their concentration gradient.", "citations": [{"passage_id": "p3", "quote": "it needs no energy from the cell because molecules move down their concentration gradient"}], "confidence": 0.95},
+    {"id": "n4", "label": "Facilitated diffusion", "summary": "Channel or carrier proteins move ions and polar molecules down their gradient, with no ATP.", "citations": [{"passage_id": "p4", "quote": "uses channel or carrier proteins to move ions and polar molecules down their gradient"}], "confidence": 0.95},
+    {"id": "n5", "label": "Osmosis", "summary": "Diffusion of water from lower to higher solute concentration.", "citations": [{"passage_id": "p5", "quote": "from lower solute concentration to higher solute concentration"}], "confidence": 0.95},
+    {"id": "n6", "label": "Tonicity", "summary": "Hypotonic: the cell gains water; hypertonic: it loses water; isotonic: no net movement.", "citations": [{"passage_id": "p6", "quote": "In a hypotonic solution a cell gains water and may swell"}], "confidence": 0.9},
+    {"id": "n7", "label": "Active transport", "summary": "Moves substances against their gradient, low to high, using energy, usually ATP.", "citations": [{"passage_id": "p7", "quote": "moves substances against their concentration gradient, from low to high concentration"}], "confidence": 0.95},
+    {"id": "n8", "label": "Sodium-potassium pump", "summary": "One ATP moves three sodium ions out and two potassium ions in.", "citations": [{"passage_id": "p8", "quote": "move three sodium ions out of the cell and two potassium ions into the cell"}], "confidence": 0.95},
+    {"id": "n9", "label": "Endocytosis and exocytosis", "summary": "Bring large particles in by wrapping them in membrane, or release materials by vesicle fusion.", "citations": [{"passage_id": "p9", "quote": "brings large particles into the cell by wrapping them in membrane"}], "confidence": 0.9}
+  ],
+  "edges": [
+    {"source": "n2", "target": "n3", "relation": "is a kind of", "citations": [{"passage_id": "p3", "quote": "Diffusion is passive transport"}], "confidence": 0.9},
+    {"source": "n4", "target": "n3", "relation": "is a kind of", "citations": [{"passage_id": "p4", "quote": "It is still passive and uses no ATP"}], "confidence": 0.9},
+    {"source": "n5", "target": "n2", "relation": "is diffusion of water", "citations": [{"passage_id": "p5", "quote": "Osmosis is the diffusion of water"}], "confidence": 0.85},
+    {"source": "n7", "target": "n3", "relation": "differs from", "citations": [{"passage_id": "p7", "quote": "requires energy, usually ATP"}], "confidence": 0.85},
+    {"source": "n8", "target": "n7", "relation": "uses energy like", "citations": [{"passage_id": "p8", "quote": "The sodium-potassium pump uses one ATP"}], "confidence": 0.8}
+  ]
+}

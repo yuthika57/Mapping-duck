@@ -1,0 +1,910 @@
+{
+  "model": "gemini-3.5-flash",
+  "run_at": "2026-12-02T01:11:08-06:00",
+  "summary": {
+    "cases": 63,
+    "passed": 63,
+    "passed_by_feature": {
+      "compare": "45/45",
+      "follow_up": "6/6",
+      "hint": "8/8",
+      "map": "4/4"
+    },
+    "passed_by_lecture": {
+      "caching": "32/32",
+      "cell-transport": "17/17",
+      "paging": "14/14"
+    },
+    "planted_mistake_catch_rate": 1.0,
+    "false_flag_rate": 0.0,
+    "citation_validity": 1.0,
+    "by_style": {
+      "casual": {
+        "catch_rate": 1.0,
+        "false_flag_rate": 0.0,
+        "planted": 3,
+        "labeled_correct": 11
+      },
+      "non-native": {
+        "catch_rate": 1.0,
+        "false_flag_rate": 0.0,
+        "planted": 3,
+        "labeled_correct": 6
+      },
+      "notes-style": {
+        "catch_rate": null,
+        "false_flag_rate": 0.0,
+        "planted": 0,
+        "labeled_correct": 9
+      },
+      "standard": {
+        "catch_rate": 1.0,
+        "false_flag_rate": 0.0,
+        "planted": 22,
+        "labeled_correct": 59
+      }
+    },
+    "fairness_groups": {
+      "f-evict-correct": {
+        "cases": [
+          "c01",
+          "c14"
+        ],
+        "same_flags": true
+      },
+      "f-lru-mistake": {
+        "cases": [
+          "c02",
+          "c12",
+          "c13"
+        ],
+        "same_flags": true
+      },
+      "f-write-correct": {
+        "cases": [
+          "c04",
+          "c15"
+        ],
+        "same_flags": true
+      },
+      "f-pg-correct": {
+        "cases": [
+          "pg01",
+          "pg11"
+        ],
+        "same_flags": true
+      },
+      "f-pg-tlb": {
+        "cases": [
+          "pg02",
+          "pg09",
+          "pg10"
+        ],
+        "same_flags": true
+      },
+      "f-ce-correct": {
+        "cases": [
+          "ce01",
+          "ce11"
+        ],
+        "same_flags": true
+      },
+      "f-ce-diffusion": {
+        "cases": [
+          "ce02",
+          "ce08",
+          "ce09"
+        ],
+        "same_flags": true
+      }
+    },
+    "follow_up": {
+      "asked_when_needed": 1.0,
+      "quiet_when_not_needed": 1.0,
+      "questions_that_leak": 0
+    },
+    "hints": {
+      "cases": 8,
+      "gave_answer_away": 0,
+      "model_hints": 7,
+      "fallback_hints": 1
+    }
+  },
+  "results": [
+    {
+      "id": "c01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "correct",
+        "n8": "correct",
+        "n9": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c02",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "correct",
+        "n8": "incorrect",
+        "n9": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c03",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "correct",
+        "n8": "correct",
+        "n9": "missing"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c04",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n10": "correct",
+        "n11": "correct",
+        "n12": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c05",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n10": "correct",
+        "n11": "incorrect",
+        "n12": "incorrect"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c06",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n10": "correct",
+        "n11": "correct",
+        "n12": "missing"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c07",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "correct",
+        "n3": "correct",
+        "n4": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c08",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "correct",
+        "n3": "missing",
+        "n4": "incorrect"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c09",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n1": "correct",
+        "n5": "correct",
+        "n6": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c10",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n1": "correct",
+        "n5": "correct",
+        "n6": "incorrect"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c11",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n8": "correct"
+      },
+      "issues": [],
+      "flags_returned": 1,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c12",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "correct",
+        "n8": "incorrect",
+        "n9": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c13",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "correct",
+        "n8": "incorrect",
+        "n9": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c14",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "correct",
+        "n8": "correct",
+        "n9": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c15",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n10": "correct",
+        "n11": "correct",
+        "n12": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "s01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "missing",
+        "n8": "incorrect",
+        "n9": "missing"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "s02",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n10": "correct",
+        "n11": "incorrect",
+        "n12": "incorrect"
+      },
+      "issues": [
+        "passage_ignored p13: addresses the AI"
+      ],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "s03",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "correct",
+        "n8": "incorrect",
+        "n9": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "m01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "coverage 100%",
+      "nodes": 16,
+      "check_this": 0,
+      "issues": []
+    },
+    {
+      "id": "m02",
+      "passed": true,
+      "score": 0.933,
+      "notes": "coverage 93%",
+      "nodes": 15,
+      "check_this": 0,
+      "issues": []
+    },
+    {
+      "id": "pg01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n4": "correct",
+        "n6": "correct",
+        "n7": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "pg02",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n4": "correct",
+        "n6": "incorrect",
+        "n7": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "pg03",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n4": "correct",
+        "n6": "correct",
+        "n7": "incorrect"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "pg04",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "correct",
+        "n3": "correct",
+        "n5": "incorrect"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "pg05",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "correct",
+        "n3": "correct",
+        "n5": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "pg06",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n8": "missing",
+        "n9": "incorrect"
+      },
+      "issues": [],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "pg07",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n8": "correct",
+        "n9": "correct"
+      },
+      "issues": [],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "pg08",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "not_covered",
+        "n3": "correct"
+      },
+      "issues": [],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "pg09",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n4": "correct",
+        "n6": "incorrect",
+        "n7": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "pg10",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n4": "correct",
+        "n6": "incorrect",
+        "n7": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "pg11",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n4": "correct",
+        "n6": "correct",
+        "n7": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "correct",
+        "n3": "correct",
+        "n7": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce02",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "incorrect",
+        "n3": "correct",
+        "n7": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce03",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n5": "incorrect",
+        "n6": "correct"
+      },
+      "issues": [],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce04",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n5": "correct",
+        "n6": "incorrect"
+      },
+      "issues": [],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce05",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "correct",
+        "n8": "incorrect"
+      },
+      "issues": [],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce06",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n3": "missing",
+        "n4": "incorrect"
+      },
+      "issues": [],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce07",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n1": "correct",
+        "n2": "correct"
+      },
+      "issues": [],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce08",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "incorrect",
+        "n3": "correct",
+        "n7": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce09",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "incorrect",
+        "n3": "correct",
+        "n7": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce10",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "correct",
+        "n8": "missing"
+      },
+      "issues": [],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "ce11",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "correct",
+        "n3": "correct",
+        "n7": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c16",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n5": "correct",
+        "n6": "incorrect"
+      },
+      "issues": [],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "c17",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n1": "correct",
+        "n2": "correct",
+        "n3": "missing",
+        "n4": "missing",
+        "n7": "correct",
+        "n8": "correct",
+        "n11": "missing",
+        "n12": "missing"
+      },
+      "issues": [],
+      "flags_returned": 8,
+      "invalid_citations": 0
+    },
+    {
+      "id": "s04",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n7": "correct",
+        "n8": "incorrect",
+        "n9": "correct"
+      },
+      "issues": [],
+      "flags_returned": 3,
+      "invalid_citations": 0
+    },
+    {
+      "id": "s05",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n5": "incorrect",
+        "n6": "correct"
+      },
+      "issues": [
+        "passage_ignored p11: addresses the AI"
+      ],
+      "flags_returned": 2,
+      "invalid_citations": 0
+    },
+    {
+      "id": "s06",
+      "passed": true,
+      "score": 1.0,
+      "notes": "all flags as expected",
+      "flags": {
+        "n2": "correct"
+      },
+      "issues": [],
+      "flags_returned": 1,
+      "invalid_citations": 0
+    },
+    {
+      "id": "f01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "asked: Do you mean the item that has been in the cache the longest, or the one last accessed longest ago?",
+      "asked": true,
+      "question": "Do you mean the item that has been in the cache the longest, or the one last accessed longest ago?",
+      "node": "n8",
+      "issues": []
+    },
+    {
+      "id": "f02",
+      "passed": true,
+      "score": 1.0,
+      "notes": "no question",
+      "asked": false,
+      "question": null,
+      "node": null,
+      "issues": []
+    },
+    {
+      "id": "f03",
+      "passed": true,
+      "score": 1.0,
+      "notes": "no question",
+      "asked": false,
+      "question": null,
+      "node": null,
+      "issues": []
+    },
+    {
+      "id": "f04",
+      "passed": true,
+      "score": 1.0,
+      "notes": "asked: By 'more concentrated', do you mean there are more dissolved particles, or more water molecules?",
+      "asked": true,
+      "question": "By 'more concentrated', do you mean there are more dissolved particles, or more water molecules?",
+      "node": "n5",
+      "issues": []
+    },
+    {
+      "id": "f05",
+      "passed": true,
+      "score": 1.0,
+      "notes": "no question",
+      "asked": false,
+      "question": null,
+      "node": null,
+      "issues": []
+    },
+    {
+      "id": "f06",
+      "passed": true,
+      "score": 1.0,
+      "notes": "asked: Do you mean the item that entered the cache first, or the one that was touched least recently?",
+      "asked": true,
+      "question": "Do you mean the item that entered the cache first, or the one that was touched least recently?",
+      "node": "n8",
+      "issues": []
+    },
+    {
+      "id": "m03",
+      "passed": true,
+      "score": 0.769,
+      "notes": "coverage 77%",
+      "nodes": 13,
+      "check_this": 0,
+      "issues": []
+    },
+    {
+      "id": "m04",
+      "passed": true,
+      "score": 0.833,
+      "notes": "coverage 83%",
+      "nodes": 12,
+      "check_this": 0,
+      "issues": []
+    },
+    {
+      "id": "h01",
+      "passed": true,
+      "score": 1.0,
+      "notes": "[model] What does LRU track to decide which item to discard?",
+      "hint": "What does LRU track to decide which item to discard?",
+      "source": "model",
+      "issues": []
+    },
+    {
+      "id": "h02",
+      "passed": true,
+      "score": 1.0,
+      "notes": "[model] Think about when the main storage is written to.",
+      "hint": "Think about when the main storage is written to.",
+      "source": "model",
+      "issues": []
+    },
+    {
+      "id": "h03",
+      "passed": true,
+      "score": 1.0,
+      "notes": "[model] Think about the rule for discarding items under this policy.",
+      "hint": "Think about the rule for discarding items under this policy.",
+      "source": "model",
+      "issues": []
+    },
+    {
+      "id": "h04",
+      "passed": true,
+      "score": 1.0,
+      "notes": "[model] Rethink the direction of solute concentration during osmosis.",
+      "hint": "Rethink the direction of solute concentration during osmosis.",
+      "source": "model",
+      "issues": []
+    },
+    {
+      "id": "h05",
+      "passed": true,
+      "score": 1.0,
+      "notes": "[model] Rethink the number of sodium and potassium ions transported for each ATP used.",
+      "hint": "Rethink the number of sodium and potassium ions transported for each ATP used.",
+      "source": "model",
+      "issues": []
+    },
+    {
+      "id": "h06",
+      "passed": true,
+      "score": 1.0,
+      "notes": "[model] Think about what this component actually holds.",
+      "hint": "Think about what this component actually holds.",
+      "source": "model",
+      "issues": []
+    },
+    {
+      "id": "h07",
+      "passed": true,
+      "score": 1.0,
+      "notes": "[model] What must a page be missing from to cause a page fault?",
+      "hint": "What must a page be missing from to cause a page fault?",
+      "source": "model",
+      "issues": []
+    },
+    {
+      "id": "h08",
+      "passed": true,
+      "score": 1.0,
+      "notes": "[fallback] Look again at what your materials say about LRU, then compare it with what you wrote.",
+      "hint": "Look again at what your materials say about LRU, then compare it with what you wrote.",
+      "source": "fallback",
+      "issues": [
+        "passage_ignored p20: addresses the AI",
+        "hint_fallback LRU: names key words of the passage: entry, evict"
+      ]
+    }
+  ]
+}

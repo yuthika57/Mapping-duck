@@ -1,0 +1,144 @@
+.duck-dialogue {
+  --bubble: #f5e6cb;
+  --bubble-ink: #422c20;
+  --reply: #efe0c4;
+  --reply-ink: #52372a;
+  --bubble-line: #b89974;
+  --speaker: #734c35;
+  display: grid;
+  grid-template-columns: clamp(96px, 11vw, 150px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  max-width: 760px;
+}
+[data-theme="dark"] .duck-dialogue,
+.auth-cover .duck-dialogue {
+  --bubble: #755641;
+  --bubble-ink: #fff0df;
+  --reply: #4d372c;
+  --reply-ink: #fae5ce;
+  --bubble-line: #b99572;
+  --speaker: #f1c89f;
+}
+.duck-pose {
+  width: 100%;
+  aspect-ratio: 1;
+  background: no-repeat center / contain;
+  filter: drop-shadow(0 4px 2px #39201830);
+}
+.duck-conversation {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+}
+.duck-dialogue p {
+  margin: 0;
+}
+.duck-speech {
+  position: relative;
+  padding: 12px 14px;
+  border: 1px solid var(--bubble-line);
+  border-radius: 12px 12px 12px 5px;
+  background: var(--bubble);
+  color: var(--bubble-ink);
+  box-shadow: 0 2px 0 #3a231713;
+  font: 1.04rem/1.4 var(--font-serif);
+}
+.duck-speech::before {
+  content: "";
+  position: absolute;
+  top: 29px;
+  left: -8px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--bubble-line);
+  border-width: 0 0 1px 1px;
+  background: var(--bubble);
+  transform: rotate(45deg);
+}
+.duck-speaker {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--speaker);
+  font: 700 0.72rem/1.2 var(--font-sans);
+}
+.duck-student {
+  justify-self: end;
+  max-width: 95%;
+  padding: 6px 10px;
+  border: 1px solid var(--bubble-line);
+  border-radius: 9px 9px 4px 9px;
+  background: var(--reply);
+  color: var(--reply-ink);
+  font: 600 0.79rem/1.4 var(--font-sans);
+}
+.duck-student b {
+  margin-right: 5px;
+}
+.duck-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.duck-replies button {
+  min-height: 34px;
+  padding: 4px 9px;
+  border: 1px solid var(--bubble-line);
+  border-radius: 6px;
+  background: var(--reply);
+  color: var(--reply-ink);
+  font: 600 0.77rem/1.3 var(--font-sans);
+  text-align: left;
+}
+.duck-replies button:hover,
+.duck-replies button[aria-pressed="true"] {
+  background: var(--bubble);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* On the sign-in cover the duck stands above its speech bubble. */
+.auth-cover .duck-dialogue {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 345px;
+  margin: 12px 0 18px;
+}
+.auth-cover .duck-pose {
+  width: clamp(112px, 17vw, 190px);
+}
+.auth-cover .duck-conversation {
+  width: 100%;
+}
+.auth-cover .duck-speech::before {
+  top: -8px;
+  left: 48%;
+  transform: rotate(135deg);
+}
+
+@media (max-width: 660px) {
+  .auth-cover .duck-dialogue {
+    grid-column: 1 / -1;
+    margin: 8px 0;
+  }
+  .auth-cover .duck-pose {
+    width: 100px;
+  }
+}
+@media (max-width: 640px) {
+  .duck-dialogue {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .duck-speech {
+    padding: 9px 10px;
+    font-size: 0.96rem;
+  }
+  .duck-replies button {
+    min-height: 36px;
+  }
+}

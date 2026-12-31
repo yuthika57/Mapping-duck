@@ -1,0 +1,23 @@
+{
+  "note": "Hand-made reference map for the paging lecture. Every quote is checked against passages.json by backend/tests/test_eval_set.py.",
+  "nodes": [
+    {"id": "n1", "label": "Virtual memory", "summary": "Gives each process its own address space of virtual addresses.", "citations": [{"passage_id": "p1", "quote": "gives each process its own address space"}], "confidence": 0.95},
+    {"id": "n2", "label": "Page", "summary": "A fixed-size piece of the virtual address space.", "citations": [{"passage_id": "p2", "quote": "The address space is divided into fixed-size pages"}], "confidence": 0.95},
+    {"id": "n3", "label": "Frame", "summary": "A piece of physical memory the same size as a page.", "citations": [{"passage_id": "p2", "quote": "physical memory is divided into frames of the same size"}], "confidence": 0.95},
+    {"id": "n4", "label": "Page table", "summary": "Maps each virtual page number to a physical frame number; one per process.", "citations": [{"passage_id": "p3", "quote": "maps each virtual page number to a physical frame number"}], "confidence": 0.95},
+    {"id": "n5", "label": "Offset", "summary": "The part of the address copied unchanged into the physical address.", "citations": [{"passage_id": "p4", "quote": "The offset is copied unchanged into the physical address"}], "confidence": 0.95},
+    {"id": "n6", "label": "TLB", "summary": "A small cache of recent page table entries; a hit avoids reading the page table.", "citations": [{"passage_id": "p5", "quote": "a small cache of recent page table entries"}], "confidence": 0.95},
+    {"id": "n7", "label": "Page fault", "summary": "An access to a page not in physical memory; the OS loads it from disk, much slower than a TLB miss.", "citations": [{"passage_id": "p6", "quote": "the access causes a page fault, and the operating system loads the page from disk"}], "confidence": 0.95},
+    {"id": "n8", "label": "Page replacement", "summary": "When no frame is free, a policy picks a victim page to evict; dirty victims are written back first.", "citations": [{"passage_id": "p8", "quote": "a page replacement policy chooses a victim page to evict"}], "confidence": 0.95},
+    {"id": "n9", "label": "Thrashing", "summary": "Processes need more pages than fit, so the system mostly handles page faults.", "citations": [{"passage_id": "p9", "quote": "the system spends most of its time handling page faults"}], "confidence": 0.95},
+    {"id": "n10", "label": "Valid bit", "summary": "Says whether the page is in physical memory.", "citations": [{"passage_id": "p10", "quote": "a valid bit, which says whether the page is in physical memory"}], "confidence": 0.9}
+  ],
+  "edges": [
+    {"source": "n1", "target": "n2", "relation": "is divided into", "citations": [{"passage_id": "p2", "quote": "The address space is divided into fixed-size pages"}], "confidence": 0.9},
+    {"source": "n3", "target": "n2", "relation": "same size as", "citations": [{"passage_id": "p2", "quote": "frames of the same size"}], "confidence": 0.9},
+    {"source": "n4", "target": "n3", "relation": "maps pages to", "citations": [{"passage_id": "p3", "quote": "maps each virtual page number to a physical frame number"}], "confidence": 0.9},
+    {"source": "n6", "target": "n4", "relation": "caches entries of", "citations": [{"passage_id": "p5", "quote": "a small cache of recent page table entries"}], "confidence": 0.9},
+    {"source": "n10", "target": "n4", "relation": "is part of", "citations": [{"passage_id": "p10", "quote": "Each page table entry has a valid bit"}], "confidence": 0.9},
+    {"source": "n9", "target": "n7", "relation": "is caused by many", "citations": [{"passage_id": "p9", "quote": "the system spends most of its time handling page faults"}], "confidence": 0.85}
+  ]
+}

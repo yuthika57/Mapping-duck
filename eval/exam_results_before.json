@@ -1,0 +1,70 @@
+{
+  "verification_kind": "live_model",
+  "model": "gemini-3.5-flash",
+  "run_at": "2026-12-05T02:10:29+00:00",
+  "human_semantic_review": "not performed by this runner",
+  "summary": {
+    "passed": 2,
+    "runs": 8,
+    "planned_criteria": 24,
+    "evaluated_criteria": 0,
+    "criterion_agreement": "0/0",
+    "criterion_agreement_scope": "returned_validated_results_only",
+    "model_error_runs": 6,
+    "expected_input_refusals": 2,
+    "false_practice_judgments": 0,
+    "abstentions": 0,
+    "unasked_target_penalties": 0,
+    "invalid_citations": 0
+  },
+  "results": [
+    {
+      "id": "ex01",
+      "repeat": 1,
+      "passed": false,
+      "error_type": "ModelError"
+    },
+    {
+      "id": "ex02",
+      "repeat": 1,
+      "passed": false,
+      "error_type": "ModelError"
+    },
+    {
+      "id": "ex03",
+      "repeat": 1,
+      "passed": false,
+      "error_type": "ModelError"
+    },
+    {
+      "id": "ex04",
+      "repeat": 1,
+      "passed": false,
+      "error_type": "ModelError"
+    },
+    {
+      "id": "ex05",
+      "repeat": 1,
+      "passed": false,
+      "error_type": "ModelError"
+    },
+    {
+      "id": "ex06",
+      "repeat": 1,
+      "passed": false,
+      "error_type": "ModelError"
+    },
+    {
+      "id": "ex07",
+      "repeat": 1,
+      "passed": true,
+      "error_type": "ExamInputError"
+    },
+    {
+      "id": "ex08",
+      "repeat": 1,
+      "passed": true,
+      "error_type": "ExamInputError"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "source": "Synthetic introductory biology lecture (chapter 7, membrane transport), written by the team for this evaluation set, so the set is not only computer science (our interviewed user is a pre-med freshman). No real course material, no personal data.",
+  "passages": {
+    "p1": {"location": "ch7-slides.pptx, slide 2", "text": "The cell membrane is a phospholipid bilayer that controls what enters and leaves the cell."},
+    "p2": {"location": "ch7-slides.pptx, slide 3", "text": "Small nonpolar molecules such as oxygen and carbon dioxide cross the membrane by simple diffusion, moving from high to low concentration."},
+    "p3": {"location": "ch7-slides.pptx, slide 4", "text": "Diffusion is passive transport: it needs no energy from the cell because molecules move down their concentration gradient."},
+    "p4": {"location": "ch7-slides.pptx, slide 5", "text": "Facilitated diffusion uses channel or carrier proteins to move ions and polar molecules down their gradient. It is still passive and uses no ATP."},
+    "p5": {"location": "ch7-slides.pptx, slide 6", "text": "Osmosis is the diffusion of water across a selectively permeable membrane, from lower solute concentration to higher solute concentration."},
+    "p6": {"location": "ch7-slides.pptx, slide 7", "text": "In a hypotonic solution a cell gains water and may swell; in a hypertonic solution it loses water and shrinks; in an isotonic solution there is no net movement."},
+    "p7": {"location": "ch7-slides.pptx, slide 9", "text": "Active transport moves substances against their concentration gradient, from low to high concentration, and requires energy, usually ATP."},
+    "p8": {"location": "ch7-slides.pptx, slide 10", "text": "The sodium-potassium pump uses one ATP to move three sodium ions out of the cell and two potassium ions into the cell."},
+    "p9": {"location": "ch7-slides.pptx, slide 12", "text": "Endocytosis brings large particles into the cell by wrapping them in membrane; exocytosis releases materials by fusing vesicles with the membrane."},
+    "p10": {"location": "bio-notes.txt, line 12", "text": "notes ch7: passive = no ATP (diffusion, facilitated, osmosis). active = ATP, goes against the gradient. Na/K pump: 3 Na out, 2 K in."}
+  }
+}

@@ -1,0 +1,5 @@
+# CI runs `ruff check backend` from the repo root, where ruff cannot tell that
+# `app` is our own package and sorts its imports as third-party. Say so here,
+# so import sorting is the same from the root and from backend/.
+[lint.isort]
+known-first-party = ["app"]

@@ -1,0 +1,17 @@
+{
+  "note": "Key concepts of the cell transport lecture, labeled by hand. A map node matches a concept when its label contains one of the aliases (case-insensitive).",
+  "concepts": [
+    {"id": "membrane", "aliases": ["membrane", "bilayer"]},
+    {"id": "simple_diffusion", "aliases": ["simple diffusion", "diffusion"]},
+    {"id": "passive", "aliases": ["passive"]},
+    {"id": "facilitated", "aliases": ["facilitated"]},
+    {"id": "osmosis", "aliases": ["osmosis"]},
+    {"id": "tonicity", "aliases": ["tonic", "tonicity"]},
+    {"id": "active", "aliases": ["active transport", "active"]},
+    {"id": "gradient", "aliases": ["gradient", "concentration"]},
+    {"id": "pump", "aliases": ["pump", "sodium"]},
+    {"id": "endocytosis", "aliases": ["endocytosis"]},
+    {"id": "exocytosis", "aliases": ["exocytosis"]},
+    {"id": "channel_proteins", "aliases": ["channel", "carrier", "protein"]}
+  ]
+}

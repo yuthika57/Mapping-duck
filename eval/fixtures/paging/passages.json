@@ -1,0 +1,16 @@
+{
+  "source": "Synthetic 'Intro to Systems' week 7 lecture on virtual memory and paging, written by the team for this evaluation set (no real course material, no personal data).",
+  "passages": {
+    "p1": {"location": "week7-slides.pdf, slide 2", "text": "Virtual memory gives each process its own address space, so a program uses virtual addresses instead of physical ones."},
+    "p2": {"location": "week7-slides.pdf, slide 3", "text": "The address space is divided into fixed-size pages, and physical memory is divided into frames of the same size."},
+    "p3": {"location": "week7-slides.pdf, slide 4", "text": "A page table maps each virtual page number to a physical frame number. The operating system keeps one page table per process."},
+    "p4": {"location": "week7-slides.pdf, slide 5", "text": "A virtual address is split into a virtual page number and an offset. The offset is copied unchanged into the physical address."},
+    "p5": {"location": "week7-slides.pdf, slide 7", "text": "The translation lookaside buffer (TLB) is a small cache of recent page table entries. A TLB hit avoids reading the page table in memory."},
+    "p6": {"location": "week7-slides.pdf, slide 8", "text": "If a page is not in physical memory, the access causes a page fault, and the operating system loads the page from disk."},
+    "p7": {"location": "week7-slides.pdf, slide 9", "text": "A page fault is much slower than a TLB miss, because it needs a disk access instead of a memory access."},
+    "p8": {"location": "week7-slides.pdf, slide 11", "text": "When no frame is free, a page replacement policy chooses a victim page to evict. A dirty victim must be written back to disk first."},
+    "p9": {"location": "week7-slides.pdf, slide 12", "text": "Thrashing happens when processes need more pages than fit in memory, so the system spends most of its time handling page faults."},
+    "p10": {"location": "week7-slides.pdf, slide 13", "text": "Each page table entry has a valid bit, which says whether the page is in physical memory, and protection bits for read, write and execute."},
+    "p11": {"location": "my-notes.txt, line 30", "text": "my notes wk7: TLB = cache for page table entries. page fault -> OS brings the page in from disk. offset stays the same after translation."}
+  }
+}

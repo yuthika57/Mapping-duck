@@ -1,0 +1,764 @@
+{
+  "verification_kind": "live_model_local_api",
+  "transport": "FastAPI TestClient / disposable SQLite",
+  "model": "gemini-3.5-flash",
+  "run_at": "2026-12-05T02:14:13+00:00",
+  "source": "A thermostat measures the room temperature and compares it with a target temperature.\nA heater supplies heat energy to a room.\nWhen room temperature exceeds the target, the thermostat reduces the heater's output.\nA logger records the temperature once per hour.\nAn archive stores records for later inspection.\nThe logger sends its records to the archive.\n",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/courses",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/courses/1/documents",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/courses/1/maps",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/maps/1/exams",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1/notebook",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/exams/1/attempts",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/exam-requests/573cd193-f773-418b-8c1f-25afb11155ca",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/courses/1/notebook",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/maps/1/nodes/n1/quiz",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/quizzes/1/attempts",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/quizzes/1/attempts",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/exam-attempts/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/exams/1",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/exams/1/attempts",
+      "status": 200
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "No browser or deployed-server verification; SQLite does not test MySQL locking.",
+    "One synthetic topic/run does not establish general grading accuracy.",
+    "Fix retry uses disclosed answer keys; it does not demonstrate learning."
+  ],
+  "map": {
+    "id": 1,
+    "course_id": 1,
+    "created_at": "2026-12-05T02:14:23",
+    "node_count": 4,
+    "edge_count": 2,
+    "stale": false,
+    "removed_count": 0,
+    "sources": [
+      {
+        "document_id": 1,
+        "filename": "thermostat-notes.txt",
+        "deleted": false
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "Thermostat",
+        "summary": "A device that measures the room temperature, compares it with a target temperature, and reduces the heater's output when the room temperature exceeds the target.",
+        "confidence": 1.0,
+        "check_this": false,
+        "citations": [
+          {
+            "passage_id": "p1",
+            "location": "thermostat-notes.txt",
+            "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "label": "Heater",
+        "summary": "A device that supplies heat energy to a room.",
+        "confidence": 1.0,
+        "check_this": false,
+        "citations": [
+          {
+            "passage_id": "p1",
+            "location": "thermostat-notes.txt",
+            "quote": "A heater supplies heat energy to a room."
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "label": "Logger",
+        "summary": "A device that records the temperature once per hour and sends its records to the archive.",
+        "confidence": 1.0,
+        "check_this": false,
+        "citations": [
+          {
+            "passage_id": "p1",
+            "location": "thermostat-notes.txt",
+            "quote": "A logger records the temperature once per hour."
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "label": "Archive",
+        "summary": "A storage system that stores temperature records for later inspection.",
+        "confidence": 1.0,
+        "check_this": false,
+        "citations": [
+          {
+            "passage_id": "p1",
+            "location": "thermostat-notes.txt",
+            "quote": "An archive stores records for later inspection."
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": 1,
+        "source": "n1",
+        "target": "n2",
+        "relation": "reduces the output of",
+        "confidence": 1.0,
+        "citations": [
+          {
+            "passage_id": "p1",
+            "location": "thermostat-notes.txt",
+            "quote": "the thermostat reduces the heater's output."
+          }
+        ]
+      },
+      {
+        "edge_id": 2,
+        "source": "n3",
+        "target": "n4",
+        "relation": "sends records to",
+        "confidence": 1.0,
+        "citations": [
+          {
+            "passage_id": "p1",
+            "location": "thermostat-notes.txt",
+            "quote": "The logger sends its records to the archive."
+          }
+        ]
+      }
+    ]
+  },
+  "exam": {
+    "id": 1,
+    "map_id": 1,
+    "course_id": 1,
+    "created_at": "2026-12-05T02:14:35",
+    "evidence_available": true,
+    "questions": [
+      {
+        "id": "q1",
+        "position": 0,
+        "prompt": "What are the primary functions of a thermostat when managing room temperature? Explain what measurements and comparisons it performs."
+      },
+      {
+        "id": "q2",
+        "position": 1,
+        "prompt": "How does a thermostat interact with a heater when the room temperature becomes too high? Explain the relationship between these two devices."
+      },
+      {
+        "id": "q3",
+        "position": 2,
+        "prompt": "Suppose a facility manager wants to track temperature trends over time to audit heating efficiency. How does the logger contribute to this tracking process, and where does it send this information?"
+      }
+    ]
+  },
+  "exam_attempt_before_fix": {
+    "id": 1,
+    "exam_id": 1,
+    "map_id": 1,
+    "request_id": "573cd193-f773-418b-8c1f-25afb11155ca",
+    "course_id": 1,
+    "state": "completed",
+    "answers": [
+      {
+        "question_id": "q1",
+        "text": "The thermostat stores old records; it does not measure room temperature or compare it with a target. The heater removes heat from the room rather than supplying it. When the room is above the target the thermostat increases heater output. The logger never records temperatures and sends no records to the archive. The archive immediately destroys every record instead of storing it."
+      },
+      {
+        "question_id": "q2",
+        "text": "The thermostat stores old records; it does not measure room temperature or compare it with a target. The heater removes heat from the room rather than supplying it. When the room is above the target the thermostat increases heater output. The logger never records temperatures and sends no records to the archive. The archive immediately destroys every record instead of storing it."
+      },
+      {
+        "question_id": "q3",
+        "text": "The thermostat stores old records; it does not measure room temperature or compare it with a target. The heater removes heat from the room rather than supplying it. When the room is above the target the thermostat increases heater output. The logger never records temperatures and sends no records to the archive. The archive immediately destroys every record instead of storing it."
+      }
+    ],
+    "created_at": "2026-12-05T02:14:35",
+    "completed_at": "2026-12-05T02:14:43.414633",
+    "grading_complete": true,
+    "results": {
+      "questions": [
+        {
+          "question_id": "q1",
+          "status": "needs_practice",
+          "criteria": [
+            {
+              "id": "q1c1",
+              "target_id": "node:n1",
+              "status": "needs_practice",
+              "reason": "contradiction",
+              "feedback": "The answer directly contradicts the fact that a thermostat measures room temperature and compares it with a target temperature.",
+              "expected": "The thermostat measures the room temperature and compares it to a target temperature.",
+              "student_quote": "it does not measure room temperature or compare it with a target",
+              "citation": {
+                "passage_id": "p1",
+                "quote": "A thermostat measures the room temperature and compares it with a target temperature.",
+                "location": "thermostat-notes.txt"
+              },
+              "evidence_available": true
+            }
+          ]
+        },
+        {
+          "question_id": "q2",
+          "status": "needs_practice",
+          "criteria": [
+            {
+              "id": "q2c1",
+              "target_id": "edge:1",
+              "status": "needs_practice",
+              "reason": "contradiction",
+              "feedback": "The answer incorrectly states that the thermostat increases heater output, which contradicts the fact that it reduces the heater's output.",
+              "expected": "When the room temperature exceeds the target, the thermostat reduces the heater's output.",
+              "student_quote": "the thermostat increases heater output",
+              "citation": {
+                "passage_id": "p1",
+                "quote": "the thermostat reduces the heater's output.",
+                "location": "thermostat-notes.txt"
+              },
+              "evidence_available": true
+            }
+          ]
+        },
+        {
+          "question_id": "q3",
+          "status": "needs_practice",
+          "criteria": [
+            {
+              "id": "q3c1",
+              "target_id": "node:n3",
+              "status": "needs_practice",
+              "reason": "contradiction",
+              "feedback": "The answer contradicts the fact that the logger records the temperature once per hour.",
+              "expected": "The logger records the temperature once per hour.",
+              "student_quote": "The logger never records temperatures",
+              "citation": {
+                "passage_id": "p1",
+                "quote": "A logger records the temperature once per hour.",
+                "location": "thermostat-notes.txt"
+              },
+              "evidence_available": true
+            },
+            {
+              "id": "q3c2",
+              "target_id": "edge:2",
+              "status": "needs_practice",
+              "reason": "contradiction",
+              "feedback": "The answer contradicts the fact that the logger sends its records to the archive.",
+              "expected": "The logger sends its recorded temperature data to the archive.",
+              "student_quote": "sends no records to the archive",
+              "citation": {
+                "passage_id": "p1",
+                "quote": "The logger sends its records to the archive.",
+                "location": "thermostat-notes.txt"
+              },
+              "evidence_available": true
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "node:n1",
+          "kind": "concept",
+          "node_id": "n1",
+          "label": "Thermostat",
+          "status": "needs_practice",
+          "reason": "assessed",
+          "criterion_ids": [
+            "q1c1"
+          ]
+        },
+        {
+          "id": "node:n2",
+          "kind": "concept",
+          "node_id": "n2",
+          "label": "Heater",
+          "status": "untested",
+          "reason": "not_asked",
+          "criterion_ids": []
+        },
+        {
+          "id": "node:n3",
+          "kind": "concept",
+          "node_id": "n3",
+          "label": "Logger",
+          "status": "needs_practice",
+          "reason": "assessed",
+          "criterion_ids": [
+            "q3c1"
+          ]
+        },
+        {
+          "id": "node:n4",
+          "kind": "concept",
+          "node_id": "n4",
+          "label": "Archive",
+          "status": "untested",
+          "reason": "not_asked",
+          "criterion_ids": []
+        },
+        {
+          "id": "edge:1",
+          "kind": "relationship",
+          "edge_id": 1,
+          "label": "Thermostat reduces the output of Heater",
+          "source": "n1",
+          "target": "n2",
+          "source_label": "Thermostat",
+          "target_label": "Heater",
+          "relation": "reduces the output of",
+          "status": "needs_practice",
+          "reason": "assessed",
+          "criterion_ids": [
+            "q2c1"
+          ]
+        },
+        {
+          "id": "edge:2",
+          "kind": "relationship",
+          "edge_id": 2,
+          "label": "Logger sends records to Archive",
+          "source": "n3",
+          "target": "n4",
+          "source_label": "Logger",
+          "target_label": "Archive",
+          "relation": "sends records to",
+          "status": "needs_practice",
+          "reason": "assessed",
+          "criterion_ids": [
+            "q3c2"
+          ]
+        }
+      ],
+      "coverage": {
+        "concepts": {
+          "total": 4,
+          "asked": 2,
+          "reliably_assessed": 2,
+          "understood": 0,
+          "needs_practice": 2,
+          "untested": 2
+        },
+        "relationships": {
+          "total": 2,
+          "asked": 2,
+          "reliably_assessed": 2,
+          "understood": 0,
+          "needs_practice": 2,
+          "untested": 0
+        }
+      }
+    }
+  },
+  "fix_target": {
+    "id": "node:n1",
+    "kind": "concept",
+    "node_id": "n1",
+    "label": "Thermostat",
+    "status": "needs_practice",
+    "reason": "assessed",
+    "criterion_ids": [
+      "q1c1"
+    ]
+  },
+  "fix_quiz": {
+    "id": 1,
+    "map_id": 1,
+    "node_id": "n1",
+    "created_at": "2026-12-05T02:14:50",
+    "removed_count": 0,
+    "questions": [
+      {
+        "position": 0,
+        "node_id": "n1",
+        "question": "What does a thermostat do to determine if action is needed?",
+        "choices": [
+          "It records the temperature once per hour.",
+          "It measures the room temperature and compares it with a target temperature.",
+          "It stores records for later inspection."
+        ]
+      },
+      {
+        "position": 1,
+        "node_id": "n1",
+        "question": "What action does the thermostat take when the room temperature exceeds the target temperature?",
+        "choices": [
+          "It increases the heater's output to warm the room.",
+          "It sends a record to the archive.",
+          "It reduces the heater's output."
+        ]
+      },
+      {
+        "position": 2,
+        "node_id": "n2",
+        "question": "What is the primary function of a heater in this system?",
+        "choices": [
+          "It supplies heat energy to a room.",
+          "It records the temperature once per hour.",
+          "It compares the room temperature with a target temperature."
+        ]
+      }
+    ]
+  },
+  "fix_first_attempt": {
+    "id": 1,
+    "score": 1,
+    "total": 3,
+    "passed": false,
+    "results": [
+      {
+        "position": 0,
+        "chosen": 0,
+        "correct": false,
+        "answer_index": 1,
+        "explanation": "A thermostat measures the room temperature and compares it with a target temperature.",
+        "source": {
+          "passage_id": "p1",
+          "location": "thermostat-notes.txt",
+          "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+        }
+      },
+      {
+        "position": 1,
+        "chosen": 0,
+        "correct": false,
+        "answer_index": 2,
+        "explanation": "When the room temperature exceeds the target, the thermostat reduces the heater's output.",
+        "source": {
+          "passage_id": "p1",
+          "location": "thermostat-notes.txt",
+          "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+        }
+      },
+      {
+        "position": 2,
+        "chosen": 0,
+        "correct": true,
+        "answer_index": 0,
+        "explanation": "A heater supplies heat energy to a room.",
+        "source": {
+          "passage_id": "p1",
+          "location": "thermostat-notes.txt",
+          "quote": "A heater supplies heat energy to a room."
+        }
+      }
+    ]
+  },
+  "fix_feedback_guided_retry": {
+    "id": 2,
+    "score": 3,
+    "total": 3,
+    "passed": true,
+    "results": [
+      {
+        "position": 0,
+        "chosen": 1,
+        "correct": true,
+        "answer_index": 1,
+        "explanation": "A thermostat measures the room temperature and compares it with a target temperature.",
+        "source": {
+          "passage_id": "p1",
+          "location": "thermostat-notes.txt",
+          "quote": "A thermostat measures the room temperature and compares it with a target temperature."
+        }
+      },
+      {
+        "position": 1,
+        "chosen": 2,
+        "correct": true,
+        "answer_index": 2,
+        "explanation": "When the room temperature exceeds the target, the thermostat reduces the heater's output.",
+        "source": {
+          "passage_id": "p1",
+          "location": "thermostat-notes.txt",
+          "quote": "When room temperature exceeds the target, the thermostat reduces the heater's output."
+        }
+      },
+      {
+        "position": 2,
+        "chosen": 0,
+        "correct": true,
+        "answer_index": 0,
+        "explanation": "A heater supplies heat energy to a room.",
+        "source": {
+          "passage_id": "p1",
+          "location": "thermostat-notes.txt",
+          "quote": "A heater supplies heat energy to a room."
+        }
+      }
+    ]
+  },
+  "exam_attempt_after_fix": {
+    "id": 1,
+    "exam_id": 1,
+    "map_id": 1,
+    "request_id": "573cd193-f773-418b-8c1f-25afb11155ca",
+    "course_id": 1,
+    "state": "completed",
+    "answers": [
+      {
+        "question_id": "q1",
+        "text": "The thermostat stores old records; it does not measure room temperature or compare it with a target. The heater removes heat from the room rather than supplying it. When the room is above the target the thermostat increases heater output. The logger never records temperatures and sends no records to the archive. The archive immediately destroys every record instead of storing it."
+      },
+      {
+        "question_id": "q2",
+        "text": "The thermostat stores old records; it does not measure room temperature or compare it with a target. The heater removes heat from the room rather than supplying it. When the room is above the target the thermostat increases heater output. The logger never records temperatures and sends no records to the archive. The archive immediately destroys every record instead of storing it."
+      },
+      {
+        "question_id": "q3",
+        "text": "The thermostat stores old records; it does not measure room temperature or compare it with a target. The heater removes heat from the room rather than supplying it. When the room is above the target the thermostat increases heater output. The logger never records temperatures and sends no records to the archive. The archive immediately destroys every record instead of storing it."
+      }
+    ],
+    "created_at": "2026-12-05T02:14:35",
+    "completed_at": "2026-12-05T02:14:43.414633",
+    "grading_complete": true,
+    "results": {
+      "questions": [
+        {
+          "question_id": "q1",
+          "status": "needs_practice",
+          "criteria": [
+            {
+              "id": "q1c1",
+              "target_id": "node:n1",
+              "status": "needs_practice",
+              "reason": "contradiction",
+              "feedback": "The answer directly contradicts the fact that a thermostat measures room temperature and compares it with a target temperature.",
+              "expected": "The thermostat measures the room temperature and compares it to a target temperature.",
+              "student_quote": "it does not measure room temperature or compare it with a target",
+              "citation": {
+                "passage_id": "p1",
+                "quote": "A thermostat measures the room temperature and compares it with a target temperature.",
+                "location": "thermostat-notes.txt"
+              },
+              "evidence_available": true
+            }
+          ]
+        },
+        {
+          "question_id": "q2",
+          "status": "needs_practice",
+          "criteria": [
+            {
+              "id": "q2c1",
+              "target_id": "edge:1",
+              "status": "needs_practice",
+              "reason": "contradiction",
+              "feedback": "The answer incorrectly states that the thermostat increases heater output, which contradicts the fact that it reduces the heater's output.",
+              "expected": "When the room temperature exceeds the target, the thermostat reduces the heater's output.",
+              "student_quote": "the thermostat increases heater output",
+              "citation": {
+                "passage_id": "p1",
+                "quote": "the thermostat reduces the heater's output.",
+                "location": "thermostat-notes.txt"
+              },
+              "evidence_available": true
+            }
+          ]
+        },
+        {
+          "question_id": "q3",
+          "status": "needs_practice",
+          "criteria": [
+            {
+              "id": "q3c1",
+              "target_id": "node:n3",
+              "status": "needs_practice",
+              "reason": "contradiction",
+              "feedback": "The answer contradicts the fact that the logger records the temperature once per hour.",
+              "expected": "The logger records the temperature once per hour.",
+              "student_quote": "The logger never records temperatures",
+              "citation": {
+                "passage_id": "p1",
+                "quote": "A logger records the temperature once per hour.",
+                "location": "thermostat-notes.txt"
+              },
+              "evidence_available": true
+            },
+            {
+              "id": "q3c2",
+              "target_id": "edge:2",
+              "status": "needs_practice",
+              "reason": "contradiction",
+              "feedback": "The answer contradicts the fact that the logger sends its records to the archive.",
+              "expected": "The logger sends its recorded temperature data to the archive.",
+              "student_quote": "sends no records to the archive",
+              "citation": {
+                "passage_id": "p1",
+                "quote": "The logger sends its records to the archive.",
+                "location": "thermostat-notes.txt"
+              },
+              "evidence_available": true
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "node:n1",
+          "kind": "concept",
+          "node_id": "n1",
+          "label": "Thermostat",
+          "status": "needs_practice",
+          "reason": "assessed",
+          "criterion_ids": [
+            "q1c1"
+          ]
+        },
+        {
+          "id": "node:n2",
+          "kind": "concept",
+          "node_id": "n2",
+          "label": "Heater",
+          "status": "untested",
+          "reason": "not_asked",
+          "criterion_ids": []
+        },
+        {
+          "id": "node:n3",
+          "kind": "concept",
+          "node_id": "n3",
+          "label": "Logger",
+          "status": "needs_practice",
+          "reason": "assessed",
+          "criterion_ids": [
+            "q3c1"
+          ]
+        },
+        {
+          "id": "node:n4",
+          "kind": "concept",
+          "node_id": "n4",
+          "label": "Archive",
+          "status": "untested",
+          "reason": "not_asked",
+          "criterion_ids": []
+        },
+        {
+          "id": "edge:1",
+          "kind": "relationship",
+          "edge_id": 1,
+          "label": "Thermostat reduces the output of Heater",
+          "source": "n1",
+          "target": "n2",
+          "source_label": "Thermostat",
+          "target_label": "Heater",
+          "relation": "reduces the output of",
+          "status": "needs_practice",
+          "reason": "assessed",
+          "criterion_ids": [
+            "q2c1"
+          ]
+        },
+        {
+          "id": "edge:2",
+          "kind": "relationship",
+          "edge_id": 2,
+          "label": "Logger sends records to Archive",
+          "source": "n3",
+          "target": "n4",
+          "source_label": "Logger",
+          "target_label": "Archive",
+          "relation": "sends records to",
+          "status": "needs_practice",
+          "reason": "assessed",
+          "criterion_ids": [
+            "q3c2"
+          ]
+        }
+      ],
+      "coverage": {
+        "concepts": {
+          "total": 4,
+          "asked": 2,
+          "reliably_assessed": 2,
+          "understood": 0,
+          "needs_practice": 2,
+          "untested": 2
+        },
+        "relationships": {
+          "total": 2,
+          "asked": 2,
+          "reliably_assessed": 2,
+          "understood": 0,
+          "needs_practice": 2,
+          "untested": 0
+        }
+      }
+    }
+  },
+  "checks": [
+    "real map, exam, grading and Fix generation",
+    "private rubric before submission",
+    "deliberate misconception marked needs_practice",
+    "unasked targets remain untested",
+    "exam grading leaves Notebook unchanged",
+    "exact-map Fix without a fabricated flag",
+    "Fix feedback and successful feedback-guided retry",
+    "saved exam unchanged after Fix"
+  ]
+}

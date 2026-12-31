@@ -1,0 +1,91 @@
+# Production stack on the VM (/srv/app). The deploy job copies this file there
+# and exports CI_REGISTRY_IMAGE and IMAGE_TAG; secrets come from /srv/app/.env,
+# which is written on the VM only and never passes through git or CI.
+# Only Caddy publishes ports (80 and 443). Caddy gets a Let's Encrypt
+# certificate for SITE_ADDRESS, redirects HTTP to HTTPS and forwards to nginx;
+# nginx, the backend and MySQL stay internal.
+#
+# Set SITE_ADDRESS in /srv/app/.env to the host name that points at the server.
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u $$MYSQL_USER -p$$MYSQL_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  backend:
+    image: ${CI_REGISTRY_IMAGE}/backend:${IMAGE_TAG}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql:3306/${MYSQL_DATABASE}
+      # Vertex AI is reached with the VM's service account (ADC), no key.
+      MODEL_PROVIDER: gemini
+      # The site is HTTPS only, so the session cookie is too.
+      COOKIE_SECURE: "true"
+      # Requests arrive through Caddy and nginx on the internal network.
+      # Trust their X-Forwarded-For so request.client is the real visitor
+      # (the login rate limit is per IP). Caddy replaces any X-Forwarded-For
+      # sent by the visitor, so it cannot be spoofed from outside.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  nginx:
+    image: ${CI_REGISTRY_IMAGE}/nginx:${IMAGE_TAG}
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS}
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy_data:/data  # certificates; kept across deploys
+      - caddy_config:/config
+    depends_on:
+      - nginx
+
+configs:
+  caddyfile:
+    content: |
+      {$$SITE_ADDRESS} {
+        encode gzip
+        # No response timeout here; nginx enforces 200 s for /api/.
+        reverse_proxy nginx:80
+        header Strict-Transport-Security "max-age=31536000"
+      }
+      # Visitors who type the bare IP are sent to
+      # the HTTPS name. Caddy already redirects http://SITE_ADDRESS itself.
+      :80 {
+        redir https://{$$SITE_ADDRESS}{uri} permanent
+      }
+
+volumes:
+  mysql_data:
+  uploads:
+  caddy_data:
+  caddy_config:
